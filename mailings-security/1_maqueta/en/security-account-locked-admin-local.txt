@@ -21,7 +21,7 @@ Fecha: 2026-11-27
 
 3. Diferencias con Figma
 ------------------------
-- Pie de página: por pedido se usa el pie de ref/ en todos los mailings (texto #4f5470, link security@intelica.com #2952c4, logo Intelica 54×32 y www.intelica.com #2952c4 en negrita). En Figma el pie va en #0a1733, link #21409a, logo 72×43 y www.intelica.com #0a1733: el render queda ~12px más bajo que Figma por el logo más chico.
+- Pie de página: el texto legal (Confidentiality Notice) es el de ref/ (texto #4f5470, link security@intelica.com #2952c4); en Figma va en #0a1733 con el link #21409a. La fila final (logo Intelica 72×43 y www.intelica.com en Arial Bold 14/20 #0a1733) va como en Figma, nodo 1333:21938.
 - Nodo 1333:17336: en Arial la frase ocupa 2 líneas (en Lato cabe en 1); el render queda 16px más alto en esa fila.
 
 5. Links pendientes para el dev y enlaces creados
