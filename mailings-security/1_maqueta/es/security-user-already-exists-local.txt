@@ -1,12 +1,12 @@
 Mailing: security-user-already-exists
 Idioma: ES
 Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=976-11403
-Fecha: 2026-11-27
+Fecha: 2026-12-01
 
 1. Erratas y textos a revisar
 -----------------------------
 - Nodo 976:11505 (título): "Actualización sobre su solicitud de acceso a incontrol" es el título de account-access-denied; en EN el título es "Help with your incontrol access". Texto copiado de otro mailing: revisar.
-- Mezcla de tú y usted: los párrafos van en tú ("No necesitas", "Regresa", "Contacta") y la ayuda en usted (nodo 976:11512 "Si necesita ayuda, contacte a Soporte de Intelica."). Unificar.
+- Actualización Figma 2026-12-01: los párrafos pasaron a usted (976:11507 "No necesita", 976:11508 "Regrese… su cuenta… sus credenciales. Contacte…"), pero 976:11508 termina en tú ("si aún necesitas ayuda"). Unificar.
 
 2. Fuentes distintas de Arial
 -----------------------------

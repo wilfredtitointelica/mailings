@@ -1,10 +1,11 @@
 Mailing: security-access-request-approved
 Idioma: ES
 Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=1307-13539
-Fecha: 2026-11-27
+Fecha: 2026-12-01
 
 1. Erratas y textos a revisar
 -----------------------------
+- Actualización Figma 2026-12-01: título (1307:13641) y párrafo 1307:13643 pasaron de "Tu solicitud" a "Su solicitud". Ahora el párrafo mezcla usted y tú ("Su solicitud… Usa el enlace… crear tu contraseña") y el párrafo 1307:13644 sigue en tú ("Crea tu contraseña"). Unificar.
 - Nodo 1307:13641 (título): la caja de texto mide 330px de ancho; en los demás mailings los títulos ocupan 470px. Se maquetó con 330px para respetar el corte. Revisar si es intencional.
 - Nodo 1307:13644: "10:30 a. m. PET"; en los demás mailings ES se escribe "10:30 AM PET". Unificar.
 

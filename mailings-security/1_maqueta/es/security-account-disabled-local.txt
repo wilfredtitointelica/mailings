@@ -1,10 +1,11 @@
 Mailing: security-account-disabled
 Idioma: ES
 Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=980-12426
-Fecha: 2026-11-27
+Fecha: 2026-12-01
 
 1. Erratas y textos a revisar
 -----------------------------
+- Actualización Figma 2026-12-01: título y párrafo 980:12530 pasaron de "Tu cuenta" a "Su cuenta", pero el mismo párrafo sigue en tú ("No puedes reactivarla") y la ayuda también ("si necesitas ayuda con tu acceso"). Mezcla de tú y usted: unificar.
 - Nodo 980:12529: "Hola [Nombre]" sin coma al final. Revisar.
 - Nodo 980:12530: "[Banco Ejemplo]"; en EN y en los demás mailings ES se usa "[Example Bank]" / "Example Bank". Unificar.
 - Nodo 980:12536 (pie): el texto legal está en inglés, con tamaño de fuente 0 (no se ve) y dice "Intelica Corp.". Traducir y corregir en Figma.

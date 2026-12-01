@@ -1,12 +1,12 @@
 Mailing: security-account-blocked-by-admin
 Idioma: ES
 Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=978-11952
-Fecha: 2026-11-27
+Fecha: 2026-12-01
 
 1. Erratas y textos a revisar
 -----------------------------
 - Nodo 978:12062 (pie): el texto legal está en inglés ("Confidentiality Notice…"), con tamaño de fuente 0 (no se ve) y dice "Intelica Corp.". Traducir y corregir en Figma.
-- Nodo I978:12060;16545:51473 (hyperlink): "Contacta al soporte"; en otros mailings ES dice "Contactar soporte". Unificar.
+- Actualización Figma 2026-12-01: el link pasó a "Contactar soporte" y el título y el párrafo 978:12056 pasaron de tú a usted ("Su cuenta", "bloqueó su acceso"). La ayuda (978:12058 "Contacta al soporte de Intelica si necesitas ayuda con tu acceso.") sigue en tú: mezcla de tú y usted. Unificar.
 
 2. Fuentes distintas de Arial
 -----------------------------

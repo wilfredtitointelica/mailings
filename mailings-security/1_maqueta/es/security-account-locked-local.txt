@@ -1,11 +1,11 @@
 Mailing: security-account-locked
 Idioma: ES
 Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=978-12107
-Fecha: 2026-11-27
+Fecha: 2026-12-01
 
 1. Erratas y textos a revisar
 -----------------------------
-- Mezcla de tú y usted: título en tú ("Tu cuenta"), párrafos en usted ("Su cuenta", "Puede iniciar sesión") y ayuda en tú (nodo 978:12215 "¿Necesitas ayuda? Contacta a Soporte de Intelica."). Unificar.
+- Actualización Figma 2026-12-01: el título pasó a "Su cuenta de incontrol está temporalmente bloqueada". Sigue la mezcla de tú y usted: título y párrafos en usted, ayuda en tú (nodo 978:12215 "¿Necesitas ayuda? Contacta a Soporte de Intelica."). Unificar.
 
 2. Fuentes distintas de Arial
 -----------------------------
