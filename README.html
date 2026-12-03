@@ -6,776 +6,898 @@
 <title>Flujo de Mailings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block">
 <style>
-/* Layout: menú lateral fijo de 280px + columna de lectura de 820px. En pantallas angostas el menú pasa a un panel deslizable. Paleta tomada de los mailings Incontrol. */
+/*
+ * Material Design 3 con los colores de marca Intelica, como custom-components:
+ * navy #0a1733 (Style Guide) y naranja eléctrico #ff5f16, superficies frías (#edf0f5 / #f5f7fb).
+ * Escala tipográfica M3, cajón de navegación, tarjetas, listas, chips y paneles expandibles.
+ */
 :root {
-	--bg: #fbfbfd;
-	--side: #f4f5f9;
-	--surface: #f2f2f5;
-	--card: #ffffff;
-	--line: #e3e5ee;
-	--fg: #0a1733;
-	--muted: #5a6582;
-	--soft: #8a94ab;
-	--brand: #1b3e88;
-	--accent: #fa573e;
-	--accent-soft: #fff1ec;
-	--brand-soft: #eef2fc;
-	--code-bg: #0a1733;
-	--code-fg: #e8ecf7;
-	--shadow: 0 1px 2px rgba(10, 23, 51, .04), 0 8px 28px rgba(10, 23, 51, .06);
+	--primary: #0a1733; --on-primary: #ffffff; --primary-container: #dbe5f5; --on-primary-container: #0a1733;
+	--secondary-container: #dbe5f5; --on-secondary-container: #0a1733;
+	--accent: #ff5f16; --accent-text: #c2410c; --accent-ring: rgb(255 95 22 / .22);
+	--tertiary: #c2410c; --tertiary-container: #ffe3d5; --on-tertiary-container: #4a1300;
+	--success: #1e8e4e; --success-container: #d6f2e1; --on-success-container: #0b3d21;
+	--warning: #8a6a00; --warning-container: #fff1c2; --on-warning-container: #3d2e00;
+	--violet: #5b45a8; --violet-container: #ebe4fb; --on-violet-container: #24124f;
+	--surface: #ffffff; --surface-lowest: #ffffff; --surface-low: #f5f7fb; --surface-container: #edf0f5;
+	--surface-high: #e5e9f0; --surface-highest: #dbe1ea;
+	--on-surface: #0a1733; --on-surface-variant: #55657e; --outline: #929fb3; --outline-variant: #dbe1ea;
+	--scrim: rgb(10 23 51 / .32);
+	--code-bg: #0a1733; --code-fg: #e6e9f2; --code-dim: #8693ad; --code-key: #ff9a6b;
+	--elev-1: 0 1px 2px rgb(10 23 51 / .06), 0 2px 8px rgb(10 23 51 / .06);
+	--font: "Roboto Flex", Roboto, "Segoe UI", system-ui, sans-serif;
 	--font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-	--font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-	--font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-	--side-w: 280px;
-}
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) {
-		--bg: #0b1222; --side: #0e1628; --surface: #131c32; --card: #141e36; --line: #243150;
-		--fg: #e8ecf7; --muted: #a2adc8; --soft: #7584a6; --brand: #93b2ff; --accent: #ff7a63;
-		--accent-soft: #2a1a1b; --brand-soft: #16244a; --code-bg: #060b17; --code-fg: #e8ecf7;
-		--shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px rgba(0, 0, 0, .25);
-		color-scheme: dark;
-	}
+	--mono: "Roboto Mono", ui-monospace, Consolas, monospace;
+	--bg: #edf0f5; --nav-label: #929fb3; --state-hover: rgb(10 23 51 / .06);
+	--topbar-bg: rgb(255 255 255 / .92);
+	--drawer: 300px; --gap: 16px; --topbar-h: 64px;
+	--ease: cubic-bezier(.2, 0, 0, 1);
 }
 :root[data-theme="dark"] {
-	--bg: #0b1222; --side: #0e1628; --surface: #131c32; --card: #141e36; --line: #243150;
-	--fg: #e8ecf7; --muted: #a2adc8; --soft: #7584a6; --brand: #93b2ff; --accent: #ff7a63;
-	--accent-soft: #2a1a1b; --brand-soft: #16244a; --code-bg: #060b17; --code-fg: #e8ecf7;
-	--shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px rgba(0, 0, 0, .25);
+	--primary: #a9c4ee; --on-primary: #0e2546; --primary-container: #24436f; --on-primary-container: #dbe5f5;
+	--secondary-container: #24436f; --on-secondary-container: #dbe5f5;
+	--accent: #ff7a3d; --accent-text: #ff9466; --accent-ring: rgb(255 95 22 / .25);
+	--tertiary: #ffa680; --tertiary-container: #6e2408; --on-tertiary-container: #ffe3d5;
+	--success: #5fd08f; --success-container: #0f4a2a; --on-success-container: #d6f2e1;
+	--warning: #f5c84a; --warning-container: #4d3b00; --on-warning-container: #fff1c2;
+	--violet: #c9b8ff; --violet-container: #3d2c7a; --on-violet-container: #ebe4fb;
+	--surface: #0b1424; --surface-lowest: #070d19; --surface-low: #101b2e; --surface-container: #15223a;
+	--surface-high: #1d2c47; --surface-highest: #263755;
+	--on-surface: #e6e9f2; --on-surface-variant: #a7b3c7; --outline: #6d7c96; --outline-variant: #24344f;
+	--code-bg: #050913; --elev-1: 0 1px 3px rgb(0 0 0 / .4);
+		--bg: #060b16; --nav-label: #6d7c96; --state-hover: rgb(255 255 255 / .06);
+		--topbar-bg: rgb(11 20 36 / .88);
 	color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-	margin: 0;
-	background: var(--bg);
-	color: var(--fg);
-	font-family: var(--font-body);
-	font-size: 16px;
-	line-height: 1.7;
-	-webkit-font-smoothing: antialiased;
-}
-h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; }
-h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; }
-h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.02em; }
-h3 { font-size: 1.15rem; font-weight: 700; }
-p { margin: 0; max-width: 82ch; }
-a { color: var(--brand); }
-code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
-/* sin ligaduras: "-<" o "->" no deben verse como flechas en rutas */
-code, pre, .mono, .tree, .io, .chip, .skill-name, .toc a, .station .folder, .ex-step .what, .ex-step .out, .url span { font-variant-ligatures: none; }
-:not(pre) > code {
-	background: var(--surface);
-	border: 1px solid var(--line);
-	border-radius: 6px;
-	padding: 1px 6px;
-	white-space: nowrap;
-}
+body { margin: 0; background: var(--surface); color: var(--on-surface); font: 400 17px/1.75 var(--font); -webkit-font-smoothing: antialiased; }
+a { color: var(--primary); text-underline-offset: 3px; }
+p { margin: 0; max-width: 84ch; }
+ul, ol { margin: 0; padding-left: 1.3em; display: grid; gap: 14px; }
+li::marker { color: var(--outline); }
 strong { font-weight: 600; }
-ul, ol { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
-li { max-width: 78ch; }
-li::marker { color: var(--soft); }
+code, pre, .mono { font-family: var(--mono); font-variant-ligatures: none; }
+:not(pre) > code { font-size: .84em; background: var(--surface-container); color: var(--on-surface); border-radius: 6px; padding: 2px 7px; }
+.ms { font-family: "Material Symbols Rounded"; font-weight: 400; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-feature-settings: "liga"; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; display: inline-block; user-select: none; font-variation-settings: "FILL" 0, "wght" 400, "opsz" 24; }
+.ms.fill { font-variation-settings: "FILL" 1, "wght" 400, "opsz" 24; }
 
-/* ---------- menú lateral ---------- */
-.side {
-	position: fixed; inset: 0 auto 0 0; width: var(--side-w); z-index: 30;
-	background: var(--side); border-right: 1px solid var(--line);
-	display: flex; flex-direction: column;
-	padding: 28px 18px 18px;
-}
-.brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 26px; text-decoration: none; color: var(--fg); }
-.brand .logo {
-	width: 38px; height: 38px; border-radius: 11px; flex: none;
-	background: linear-gradient(135deg, var(--accent), #ff9a6b);
-	display: grid; place-items: center; color: #fff;
-	font: 800 1.05rem var(--font-display);
-	box-shadow: 0 6px 16px rgba(250, 87, 62, .3);
-}
-.brand b { display: block; font: 700 1.05rem/1.2 var(--font-display); }
-.brand small { color: var(--soft); font-size: .78rem; }
-nav.toc { flex: 1; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
-.toc .group { margin-bottom: 22px; }
-.toc .group-title { font: 600 .7rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); padding: 0 10px 8px; }
-.toc a {
-	position: relative; display: flex; align-items: center; gap: 10px;
-	padding: 7px 10px; border-radius: 9px; margin-bottom: 2px;
-	color: var(--muted); text-decoration: none; font-size: .93rem; line-height: 1.35;
-	transition: background .2s, color .2s;
-}
-.toc a:hover { background: var(--card); color: var(--fg); }
-.toc a .n { font: 500 .72rem var(--font-mono); color: var(--soft); width: 18px; flex: none; }
-.toc a.skill-link { font-family: var(--font-mono); font-size: .84rem; }
-.toc a.on { background: var(--card); color: var(--brand); font-weight: 600; box-shadow: var(--shadow); }
-.toc a.on::before { content: ""; position: absolute; left: -18px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--accent); }
-.toc a.on .n { color: var(--accent); }
-.side-foot { border-top: 1px solid var(--line); padding: 14px 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--soft); font-size: .8rem; }
-.theme {
-	border: 1px solid var(--line); background: var(--card); color: var(--muted);
-	border-radius: 999px; padding: 5px 12px; cursor: pointer; font: 500 .78rem var(--font-body);
-}
-.theme:hover { color: var(--fg); }
+/* escala tipográfica M3 */
+.display { font-family: var(--font-display); font-size: clamp(2.6rem, 5.2vw, 3.8rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.headline { font-family: var(--font-display); font-size: clamp(1.85rem, 3vw, 2.4rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+.title-l { font-family: var(--font-display); font-size: 1.4rem; line-height: 1.3; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.title-m { font-family: var(--font-display); font-size: 1.1rem; line-height: 1.4; font-weight: 600; margin: 0; }
+.label { font-size: .8rem; line-height: 1.4; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.body-l { font-size: 1.15rem; line-height: 1.75; color: var(--on-surface-variant); }
+.body-s { font-size: .92rem; line-height: 1.65; color: var(--on-surface-variant); }
 
-/* barra superior en móvil */
-.topbar { display: none; }
+/* ---------- marco (igual que custom-components): cajón + panel ---------- */
+html { scrollbar-width: auto; scrollbar-color: var(--outline) transparent; }
+body { background: var(--bg); }
 
-/* ---------- contenido ---------- */
-main { margin-left: var(--side-w); }
-.content { max-width: 1160px; margin: 0 auto; padding: 72px 72px 120px; }
-section { scroll-margin-top: 40px; padding: 0 0 112px; display: grid; gap: 22px; min-width: 0; }
-section + section { border-top: 1px solid var(--line); padding-top: 96px; }
-.eyebrow { font: 500 .75rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.head { display: grid; gap: 12px; margin-bottom: 10px; }
-.lede { color: var(--muted); font-size: 1.15rem; line-height: 1.65; }
-.note { color: var(--muted); font-size: .93rem; }
+/* cajón */
+.shell { display: grid; grid-template-columns: var(--drawer) minmax(0, 1fr); column-gap: 16px; min-height: 100vh; padding: var(--gap) var(--gap) var(--gap) 0; }
+.drawer { position: sticky; top: 0; height: 100vh; margin-block: calc(var(--gap) * -1); padding: 16px 4px 24px 16px; overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.drawer:hover { scrollbar-color: var(--outline) transparent; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 4px 0 16px; }
+.drawer-title { margin: 0; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--on-surface); }
+.nav-title { padding: 24px 20px 10px; color: var(--nav-label); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.nav-title:first-child { padding-top: 12px; }
+.nav-item { display: flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 18px; border-radius: 24px; color: var(--on-surface); text-decoration: none; font-size: .94rem; font-weight: 500; line-height: 1.3; transition: background .2s; }
+.nav-item .ms { font-size: 21px; color: var(--on-surface-variant); flex: none; }
+.nav-item.on .ms { color: var(--on-secondary-container); font-variation-settings: "FILL" 1, "wght" 400, "opsz" 24; }
+.nav-item small { color: var(--on-surface-variant); font-size: .78rem; font-weight: 400; margin-left: -8px; }
+.nav-item:hover { background: var(--state-hover); }
+.nav-item.on { background: var(--secondary-container); color: var(--on-secondary-container); font-weight: 600; }
+.nav-item.code { font-family: var(--mono); font-size: .86rem; }
+.nav-sep { height: 1px; margin: 18px 16px 0; background: var(--outline-variant); }
+.icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: var(--on-surface-variant); display: grid; place-items: center; cursor: pointer; flex: none; }
+.icon-btn:hover { background: var(--state-hover); }
+.drawer-close, .menu-btn, .scrim { display: none; }
 
-/* portada */
-.hero { gap: 26px; padding-bottom: 96px; }
-.hero h1 span { background: linear-gradient(120deg, var(--accent), #ff9a6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-	display: inline-flex; align-items: center; gap: 7px;
-	font: 500 .78rem var(--font-mono); padding: 6px 12px; border-radius: 999px;
-	background: var(--card); border: 1px solid var(--line); color: var(--muted);
-}
-.chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-.quick a {
-	display: grid; gap: 8px; padding: 20px; border-radius: 16px; text-decoration: none; color: var(--fg);
-	background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
-	transition: transform .25s, border-color .25s;
-}
-.quick a:hover { transform: translateY(-3px); border-color: var(--accent); }
-.quick .step { font: 600 .72rem var(--font-mono); color: var(--accent); letter-spacing: .08em; }
-.quick .cmdname { font: 500 .98rem var(--font-mono); color: var(--brand); }
-.quick p { color: var(--muted); font-size: .9rem; line-height: 1.5; }
+/* panel */
+.pane { min-width: 0; border-radius: 28px; background: var(--surface); }
+.pane-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px; height: var(--topbar-h); padding: 0 48px; border-bottom: 1px solid var(--outline-variant); border-radius: 28px 28px 0 0; background: var(--topbar-bg); backdrop-filter: blur(8px); }
+.crumbs { flex: 1 1 0; display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--on-surface-variant); font-size: .875rem; white-space: nowrap; overflow: hidden; }
+.crumbs .ms { font-size: 16px; }
+.crumbs b { color: var(--on-surface); font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.btn-outlined { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--outline-variant); border-radius: 8px; background: var(--surface); color: var(--on-surface); font: 600 .76rem var(--font); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.btn-outlined:hover { background: var(--state-hover); }
+.btn-outlined .ms { font-size: 18px; }
+main { max-width: 1200px; margin: 0 auto; padding: 56px 48px 120px; }
+section { padding: 120px 0 0; scroll-margin-top: calc(var(--topbar-h) + 24px); }
+.sec-head { display: grid; gap: 16px; margin-bottom: 48px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-text); }
+.eyebrow .ms { font-size: 20px; }
+.block + .block { margin-top: 48px; }
 
-/* árbol de carpetas */
-.tree {
-	padding: 22px 28px; border-radius: 16px;
-	background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
-	font: .88rem var(--font-mono); color: var(--muted);
-}
-.tree .row { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: baseline; padding: 7px 0; }
-.tree .row + .row { border-top: 1px dashed color-mix(in srgb, var(--line) 70%, transparent); }
-.tree .row.sep { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 16px; }
-.tree .name { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
-.tree i { font-style: normal; color: var(--soft); }
-.tree b { color: var(--brand); font-weight: 500; }
-.tree em { color: var(--accent); font-style: normal; font-weight: 500; }
-.tree small { font: 500 .72rem var(--font-mono); color: var(--soft); background: var(--surface); border-radius: 6px; padding: 2px 7px; }
-.tree .desc { color: var(--soft); line-height: 1.5; }
-.tree .root .desc { font-style: italic; }
+/* encabezado de la página (como el de un componente en custom-components) */
+.hero { padding-top: 32px; }
+.page-head { display: grid; gap: 22px; padding-bottom: 36px; border-bottom: 1px solid var(--outline-variant); }
+.page-kicker { color: var(--on-surface-variant); font-size: .85rem; font-weight: 500; }
+.page-title { margin: 0; font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 3.8rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; color: var(--on-surface); }
+.page-title span { color: var(--accent); }
+.status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.st-chip { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--outline-variant); background: var(--surface); color: var(--on-surface); font-size: .85rem; font-weight: 500; }
+.st-chip .ms { font-size: 18px; color: var(--on-surface-variant); }
+.st-chip.done { background: var(--success-container); color: var(--on-success-container); border-color: transparent; }
+.st-chip.done .ms { color: inherit; }
+.st-sep { width: 1px; height: 24px; background: var(--outline-variant); margin: 0 6px; }
 
-/* URL armada por partes */
-.url { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
-.url span { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; font: .82rem var(--font-mono); overflow-wrap: anywhere; min-width: 0; }
-.url small { font: 600 .65rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
-.url .a { background: var(--surface); color: var(--muted); flex: 1 1 320px; }
-.url .b { background: var(--accent-soft); color: var(--accent); }
-.url .p { background: var(--brand-soft); color: var(--brand); }
-.url .plus { align-self: center; color: var(--soft); font: 600 1rem var(--font-mono); padding: 0 2px; }
+/* hero */
+.hero .display span { color: var(--accent); }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px 0 12px; border-radius: 10px; border: 1px solid var(--outline-variant); background: var(--surface-lowest); font-size: .88rem; font-weight: 500; color: var(--on-surface-variant); }
+.chip .ms { font-size: 18px; color: var(--accent); }
 
-/* vía del flujo: una tarjeta por etapa, cada una con su color */
-.track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; margin: 26px 0 12px; }
-.station {
-	--c: var(--accent);
-	position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
-	padding: 26px 22px 24px; border-radius: 18px;
-	background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
-	transition: transform .3s, box-shadow .3s;
-}
-.station:hover { transform: translateY(-4px); }
-.station::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; border-radius: 18px 18px 0 0; background: var(--c); }
-.station:not(:last-child)::after {
-	content: "→"; position: absolute; right: -28px; top: 44px;
-	font: 700 1.2rem var(--font-display); color: var(--soft);
-}
-.st1 { --c: #fa573e; } .st2 { --c: #3d6ee0; } .st3 { --c: #8e6cef; } .st4 { --c: #22a06b; }
-.station .dot {
-	width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
-	font: 800 1.25rem var(--font-display); color: var(--c);
-	background: color-mix(in srgb, var(--c) 13%, transparent);
-}
-.station .folder { font: 600 .92rem/1.3 var(--font-mono); color: var(--fg); overflow-wrap: anywhere; }
-.station .langs { display: block; margin-top: 4px; font: 500 .74rem var(--font-mono); color: var(--soft); }
-.station .who { font-size: .9rem; color: var(--muted); line-height: 1.55; flex: 1; }
-.station .skill { font: 500 .78rem var(--font-mono); color: var(--c); background: color-mix(in srgb, var(--c) 11%, transparent); padding: 5px 10px; border-radius: 8px; }
-.station .skill.human { font-family: var(--font-body); font-style: italic; }
-.callout {
-	display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start;
-	background: var(--brand-soft); border-radius: 16px; padding: 20px 22px;
-}
-.callout .mark { font: 700 1.4rem/1 var(--font-display); color: var(--brand); }
+/* tarjetas */
+.grid { display: grid; gap: 24px; }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--surface-low); border-radius: 28px; padding: 36px 32px; min-width: 0; display: grid; align-content: start; gap: 14px; }
+.card.outlined { background: var(--surface); border: 1px solid var(--outline-variant); }
+.card.elevated { background: var(--surface-low); box-shadow: var(--elev-1); }
+.icon-tile { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; margin-bottom: 10px; }
+.icon-tile .ms { font-size: 28px; }
+.c-violet { background: var(--violet-container); color: var(--on-violet-container); }
+.c-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+.c-success { background: var(--success-container); color: var(--on-success-container); }
+.c-primary { background: var(--primary-container); color: var(--on-primary-container); }
+.c-warning { background: var(--warning-container); color: var(--on-warning-container); }
+.c-neutral { background: var(--surface-highest); color: var(--on-surface-variant); }
+.step-no { color: var(--on-surface-variant); }
+.cmd { font: 500 1rem var(--mono); color: var(--on-surface); }
 
-/* tablas */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
-table { width: 100%; border-collapse: collapse; font-size: .94rem; }
-th, td { text-align: left; padding: 15px 18px; vertical-align: top; border-bottom: 1px solid var(--line); }
-th { font: 600 .72rem var(--font-body); letter-spacing: .07em; text-transform: uppercase; color: var(--soft); background: var(--surface); }
-tr:last-child td { border-bottom: 0; }
-td:first-child { white-space: nowrap; }
-td .mono { color: var(--brand); font-weight: 500; }
-tbody tr { transition: background .2s; }
-tbody tr:hover { background: var(--surface); }
+/* lista "¿qué skill uso?" */
+.list { background: var(--surface-low); border-radius: 28px; padding: 12px; }
+.list a { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 22px 24px; border-radius: 20px; text-decoration: none; color: var(--on-surface); transition: background .2s; }
+.list a:hover { background: color-mix(in srgb, var(--on-surface) 6%, transparent); }
+.list a + a { margin-top: 4px; }
+.list .lead-icon { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+.list .t { font-size: 1.05rem; font-weight: 500; line-height: 1.45; }
+.list .s { display: block; font-size: .92rem; color: var(--on-surface-variant); margin-top: 4px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 17px; font: 500 .85rem var(--mono); white-space: nowrap; }
+
+/* flujo (stepper) */
+.flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.flow .stage { background: var(--surface-low); border-radius: 28px; padding: 30px 24px; display: grid; align-content: start; gap: 12px; position: relative; min-width: 0; }
+.flow .stage:not(:last-child)::after { content: "arrow_forward"; font-family: "Material Symbols Rounded"; position: absolute; right: -22px; top: 46px; z-index: 2; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); color: var(--outline); font-size: 20px; display: grid; place-items: center; }
+.stage .where { color: var(--on-surface-variant); }
+.stage .via { justify-self: start; }
+.stage ul { list-style: none; padding: 0; gap: 8px; font-size: .9rem; color: var(--on-surface-variant); }
+.stage ul code { font-size: .78rem; }
+
+/* ramas del bucket */
+.lanes { background: var(--surface-low); border-radius: 28px; padding: 40px; display: grid; gap: 18px; }
+.lane-head, .lane { display: grid; grid-template-columns: 110px minmax(0, 1.2fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; gap: 12px; }
+.lane-head { color: var(--on-surface-variant); padding-bottom: 6px; }
+.lane .env { justify-self: start; }
+.lane .node { background: var(--surface-lowest); border-radius: 16px; padding: 16px 18px; min-width: 0; }
+.lane .node b { display: block; font: 500 .9rem var(--mono); overflow-wrap: anywhere; }
+.lane .node small { color: var(--on-surface-variant); font-size: .82rem; }
+.lane .arrow { color: var(--outline); text-align: center; }
+.lane .node.s3 { background: transparent; border: 1px dashed var(--outline-variant); }
+
+/* merge */
+.merge { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr); align-items: center; gap: 8px; background: var(--surface-low); border-radius: 28px; padding: 44px 40px; }
+.merge .inputs, .merge .outs { display: grid; gap: 14px; }
+.merge .in, .merge .out { border-radius: 18px; padding: 18px 20px; display: grid; gap: 4px; }
+.merge .in b, .merge .out b { font-weight: 600; font-size: .98rem; display: flex; align-items: center; gap: 8px; }
+.merge .in small, .merge .out small { font-size: .86rem; opacity: .85; line-height: 1.5; }
+.merge .core { background: var(--surface-lowest); border-radius: 24px; padding: 28px 22px; text-align: center; display: grid; gap: 10px; justify-items: center; box-shadow: var(--elev-1); }
+.merge .core b { font: 500 1rem var(--mono); }
+.merge .core small { color: var(--on-surface-variant); font-size: .86rem; line-height: 1.5; }
+.merge .joint { color: var(--outline); text-align: center; }
+
+.who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.who .card ul { font-size: .97rem; }
+
+/* comparación de ciclos */
+.cycle ol { list-style: none; padding: 0; counter-reset: s; gap: 20px; margin-top: 8px; }
+.cycle li { counter-increment: s; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 14px; color: var(--on-surface-variant); font-size: .98rem; }
+.cycle li::before { content: counter(s); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-highest); color: var(--on-surface); font-size: .85rem; font-weight: 600; }
+.cycle li strong { color: var(--on-surface); }
+
+/* destino */
+.dest .card { gap: 12px; }
+.dest .card .mono { font-size: .82rem; color: var(--primary); margin-top: 6px; overflow-wrap: anywhere; }
+.badge-rec { justify-self: start; font-size: .75rem; font-weight: 500; padding: 4px 10px; border-radius: 8px; background: var(--primary); color: var(--on-primary); }
+
+/* tablas tipo lista */
+.dtable { background: var(--surface-low); border-radius: 28px; padding: 12px 8px; }
+.drow { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px 24px; }
+.drow + .drow { border-top: 1px solid var(--outline-variant); }
+.drow.head { color: var(--on-surface-variant); padding-top: 14px; padding-bottom: 14px; }
+.drow .txt { color: var(--on-surface-variant); font-size: .97rem; line-height: 1.65; }
+.tag { justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; font: 500 .82rem var(--mono); white-space: nowrap; }
+.tag .ms { font-size: 18px; }
+
+/* avisos */
+.banner { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 18px; align-items: start; border-radius: 24px; padding: 26px 30px; font-size: .98rem; line-height: 1.7; }
+.banner .ms { font-size: 26px; margin-top: 2px; }
 
 /* skills */
-.skills { display: grid; gap: 28px; }
-.skill-card {
-	scroll-margin-top: 40px;
-	background: var(--card); border: 1px solid var(--line); border-radius: 20px;
-	padding: 28px 30px; display: grid; gap: 20px; min-width: 0; box-shadow: var(--shadow);
+.skill { background: var(--surface-low); border-radius: 36px; padding: 56px 56px 48px; display: grid; gap: 28px; }
+.skill + .skill { margin-top: 32px; }
+.skill-top { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.skill-top .icon-tile { margin: 0; width: 64px; height: 64px; border-radius: 20px; }
+.skill-top .icon-tile .ms { font-size: 32px; }
+.skill-name { font: 500 1.6rem var(--mono); letter-spacing: -0.01em; }
+.skill-io { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.skill-io > div { background: var(--surface-lowest); border-radius: 20px; padding: 26px 28px; display: block; font-size: .97rem; line-height: 1.75; color: var(--on-surface-variant); }
+.skill-io .label { color: var(--on-surface); display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.skill-io .label .ms { font-size: 20px; color: var(--primary); }
+.skill > ul, .skill > ol { color: var(--on-surface-variant); font-size: 1rem; }
+.skill li strong { color: var(--on-surface); }
+.say { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 28px; border-top: 1px solid var(--outline-variant); color: var(--on-surface-variant); font-size: .95rem; }
+.say .ms { color: var(--primary); }
+.say q { background: var(--surface-lowest); border-radius: 10px; padding: 6px 14px; font-style: normal; color: var(--on-surface); quotes: "“" "”"; }
+
+/* stepper vertical del ejemplo */
+.timeline { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 24px; position: relative; padding-bottom: 40px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::after { content: ""; position: absolute; left: 23px; top: 52px; bottom: 6px; width: 2px; background: var(--outline-variant); }
+.timeline li:last-child::after { display: none; }
+.timeline .dot { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+.timeline .dot .ms { font-size: 22px; }
+.timeline .what { font: 500 1rem var(--mono); padding-top: 10px; }
+.timeline p { color: var(--on-surface-variant); margin-top: 8px; font-size: .98rem; }
+
+/* código y árbol */
+pre { background: var(--code-bg); color: var(--code-fg); border-radius: 24px; padding: 32px 36px; overflow-x: auto; font-size: .86rem; line-height: 1.95; margin: 0; }
+pre .c { color: var(--code-dim); }
+pre .k { color: var(--code-key); }
+.tree { background: var(--surface-low); border-radius: 28px; padding: 36px 40px; font: .88rem/2.1 var(--mono); overflow-x: auto; white-space: pre; }
+.tree .d { color: var(--primary); font-weight: 500; }
+.tree .x { color: var(--on-surface-variant); opacity: .85; }
+.cfg { display: grid; gap: 16px; align-content: start; min-width: 0; }
+
+/* paneles expandibles */
+.faq { display: grid; gap: 12px; }
+details { background: var(--surface-low); border-radius: 20px; transition: background .2s; }
+details[open] { background: var(--surface-container); }
+summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: 24px minmax(0, 1fr) 24px; gap: 18px; align-items: center; padding: 22px 26px; font-weight: 500; font-size: 1rem; }
+summary::-webkit-details-marker { display: none; }
+summary .ms:first-child { color: var(--primary); font-size: 22px; }
+summary .chev { color: var(--on-surface-variant); transition: transform .25s var(--ease); }
+details[open] summary .chev { transform: rotate(180deg); }
+details > div { padding: 0 26px 26px 68px; color: var(--on-surface-variant); font-size: .97rem; line-height: 1.75; }
+
+footer { margin-top: 120px; padding-top: 32px; border-top: 1px solid var(--outline-variant); color: var(--on-surface-variant); font-size: .88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* ---------- responsive (clases de ventana M3, como custom-components) ---------- */
+/* medium: riel + panel; el cajón pasa a modal */
+@media (max-width: 1199px) {
+	.shell { grid-template-columns: minmax(0, 1fr); column-gap: 0; padding-left: var(--gap); }
+	.drawer { position: fixed; inset: 0 auto 0 0; z-index: 70; width: min(var(--drawer), 86vw); height: auto; margin: 0; padding-top: 12px; border-radius: 0 16px 16px 0; background: var(--bg); box-shadow: 0 8px 32px rgb(0 0 0 / .24); transform: translateX(-100%); visibility: hidden; transition: transform .35s var(--ease), visibility 0s linear .35s; }
+	body.nav-open .drawer { transform: none; visibility: visible; transition: transform .35s var(--ease); }
+	body.nav-open .scrim { display: block; position: fixed; inset: 0; z-index: 65; background: var(--scrim); }
+	.menu-btn, .drawer-close { display: grid; }
+	.pane-top { padding: 0 20px 0 10px; }
 }
-.skill-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-bottom: 18px; border-bottom: 1px dashed var(--line); }
-.skill-name { font: 500 1.2rem var(--font-mono); color: var(--brand); }
-.tag { font: 600 .68rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: var(--surface); color: var(--muted); margin-left: 8px; vertical-align: middle; }
-.tag.main { background: var(--accent-soft); color: var(--accent); }
-.io { font: .8rem var(--font-mono); color: var(--muted); }
-.io b { color: var(--accent); font-weight: 500; }
-.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 28px; }
-.label { font: 600 .72rem var(--font-body); letter-spacing: .07em; text-transform: uppercase; color: var(--soft); margin-bottom: 10px; }
-
-/* comandos */
-.cmd { position: relative; background: var(--code-bg); color: var(--code-fg); border-radius: 12px; min-width: 0; }
-.cmd pre { margin: 0; padding: 16px 96px 16px 18px; overflow-x: auto; font: .84rem/1.7 var(--font-mono); }
-.cmd .copy {
-	position: absolute; top: 10px; right: 10px;
-	font: 500 .75rem var(--font-body); color: var(--code-fg);
-	background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18);
-	border-radius: 7px; padding: 5px 11px; cursor: pointer; transition: background .15s;
+/* compact: sin riel, panel a todo el ancho */
+@media (max-width: 839px) {
+	:root { --gap: 0px; --topbar-h: 56px; }
+	.pane, .pane-top { border-radius: 0; }
+	main { padding: 32px 16px 96px; }
+	.btn-outlined .t { display: none; }
 }
-.cmd .copy:hover { background: rgba(255, 255, 255, .18); }
-.cmd .c { color: #8fa0c4; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* reglas */
-.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.rule { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; display: grid; gap: 8px; align-content: start; position: relative; overflow: hidden; }
-.rule::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--accent); }
-.rule h3 { font-size: 1.02rem; }
-.rule p { font-size: .94rem; color: var(--muted); }
-
-/* ejemplo */
-.example { display: grid; border-left: 2px solid var(--line); margin-left: 8px; }
-.ex-step { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 4px 24px; padding: 16px 0 16px 26px; position: relative; }
-.ex-step::before { content: ""; position: absolute; left: -8px; top: 23px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
-.ex-step.manual::before { background: var(--soft); }
-.ex-step .what { font: 500 .9rem var(--font-mono); color: var(--brand); }
-.ex-step.manual .what { color: var(--muted); font-family: var(--font-body); font-style: italic; }
-.ex-step .out { font: .84rem var(--font-mono); color: var(--fg); overflow-wrap: anywhere; }
-
-footer { color: var(--soft); font-size: .85rem; padding-top: 32px; border-top: 1px solid var(--line); }
-
-/* aparición suave al hacer scroll */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.in { opacity: 1; transform: none; }
-
-/* ---------- responsive ---------- */
-@media (max-width: 1100px) { .content { padding: 64px 40px 100px; } }
-@media (max-width: 960px) {
-	.side { transform: translateX(-100%); transition: transform .3s ease; box-shadow: var(--shadow); }
-	body.menu .side { transform: none; }
-	.scrim { position: fixed; inset: 0; background: rgba(10, 23, 51, .35); z-index: 25; opacity: 0; pointer-events: none; transition: opacity .3s; }
-	body.menu .scrim { opacity: 1; pointer-events: auto; }
-	.topbar {
-		display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20;
-		height: 56px; padding: 0 16px; background: color-mix(in srgb, var(--bg) 88%, transparent);
-		backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
-	}
-	.topbar button { border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 9px; padding: 6px 12px; font: 500 .85rem var(--font-body); cursor: pointer; }
-	.topbar .where { font: 600 .9rem var(--font-display); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-	main { margin-left: 0; }
-	.content { padding: 40px 16px 80px; }
-	section { scroll-margin-top: 72px; padding-bottom: 72px; }
-	section + section { padding-top: 64px; }
-	.skill-card { scroll-margin-top: 72px; padding: 22px 18px; }
-	.quick, .rules, .cols { grid-template-columns: 1fr; }
-	:not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
-	.tree { padding: 16px 18px; }
-	.tree .row { grid-template-columns: 1fr; gap: 2px; }
-	.tree .desc { padding-left: 28px; font-size: .8rem; }
-	.track { grid-template-columns: 1fr; gap: 30px; }
-	.station:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -27px; }
-	.ex-step { grid-template-columns: 1fr; }
+@media (max-width: 1240px) {
+	main { padding: 48px 36px 120px; }
+	.flow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+	.flow .stage:nth-child(2)::after { display: none; }
+	.merge { grid-template-columns: minmax(0, 1fr); padding: 36px 28px; }
+	.merge .joint { transform: rotate(90deg); }
+	.lane-head { display: none; }
+	.lane { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 0; }
+	.lane + .lane { border-top: 1px solid var(--outline-variant); }
+	.lane .arrow { transform: rotate(90deg); justify-self: start; margin-left: 24px; }
 }
-@media (prefers-reduced-motion: reduce) {
-	html { scroll-behavior: auto; }
-	*, *::before { transition: none !important; }
-	.reveal { opacity: 1; transform: none; }
+@media (max-width: 1000px) {
+	.g3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+	body { font-size: 16px; }
+	section { padding-top: 88px; }
+	.sec-head { margin-bottom: 36px; }
+	.hero { padding-top: 8px; }
+	.g2, .who, .skill-io, .flow { grid-template-columns: minmax(0, 1fr); }
+	.flow .stage::after { display: none; }
+	.card { padding: 28px 24px; }
+	.skill { padding: 36px 24px 32px; border-radius: 28px; }
+	.list a { grid-template-columns: 48px minmax(0, 1fr); padding: 18px 14px; }
+	.list .pill { grid-column: 2; justify-self: start; }
+	.drow { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 18px 16px; }
+	.drow.head { display: none; }
+	.lanes { padding: 24px 20px; }
+	.tree, pre { padding: 24px 20px; border-radius: 20px; }
+	details > div { padding: 0 22px 22px 22px; }
+	summary { padding: 18px 20px; }
+	:not(pre) > code { overflow-wrap: anywhere; }
 }
 </style>
 </head>
 <body>
 
-<aside class="side" aria-label="Contenido">
-	<a class="brand" href="#inicio">
-		<span class="logo">M</span>
-		<span><b>Flujo de Mailings</b><small>new-mailings · Claude Code</small></span>
-	</a>
-	<nav class="toc">
-		<div class="group">
-			<div class="group-title">Empezar</div>
-			<a href="#inicio"><span class="n">01</span>Inicio</a>
-			<a href="#proyectos"><span class="n">02</span>Proyectos</a>
-			<a href="#flujo"><span class="n">03</span>El recorrido</a>
-			<a href="#carpetas"><span class="n">04</span>Carpetas</a>
-		</div>
-		<div class="group">
-			<div class="group-title">Skills</div>
-			<a href="#sk-maquetar" class="skill-link"><span class="n">1</span>/maquetar-figma</a>
-			<a href="#sk-entregar" class="skill-link"><span class="n">2</span>/entregar-dev</a>
-			<a href="#sk-publicar" class="skill-link"><span class="n">3</span>/publicar-ambientes</a>
-			<a href="#sk-optimizar" class="skill-link"><span class="n">+</span>/optimizar-imagenes</a>
-			<a href="#sk-auditar-figma" class="skill-link"><span class="n">+</span>/auditar-figma</a>
-			<a href="#sk-auditar-html" class="skill-link"><span class="n">+</span>/auditar-html</a>
-		</div>
-		<div class="group">
-			<div class="group-title">Referencia</div>
-			<a href="#reglas"><span class="n">05</span>Manda Figma</a>
-			<a href="#ambientes"><span class="n">06</span>URLs por ambiente</a>
-			<a href="#ejemplo"><span class="n">07</span>Ejemplo completo</a>
-			<a href="#refs"><span class="n">08</span>Agregar referencias</a>
-			<a href="#problemas"><span class="n">09</span>Problemas comunes</a>
-		</div>
-	</nav>
-	<div class="side-foot">
-		<span>README.md tiene el detalle</span>
-		<button class="theme" type="button" id="theme">Tema</button>
-	</div>
-</aside>
 <div class="scrim" id="scrim"></div>
 
+<div class="shell">
+<aside class="drawer" id="drawer" aria-label="Contenido">
+	<div class="drawer-head">
+		<h2 class="drawer-title">Mailings</h2>
+		<button class="icon-btn drawer-close" type="button" id="close-nav" aria-label="Cerrar menú"><span class="ms">close</span></button>
+	</div>
+	<nav>
+		<div class="nav-title">Empezar</div>
+		<a class="nav-item" data-group="Empezar" href="#inicio"><span class="ms">home</span>Qué es</a>
+		<a class="nav-item" data-group="Empezar" href="#que-skill"><span class="ms">help</span>¿Qué skill uso?</a>
+		<a class="nav-item" data-group="Empezar" href="#flujo"><span class="ms">conversion_path</span>El flujo</a>
+		<div class="nav-sep"></div>
+		<div class="nav-title">Cómo funciona</div>
+		<a class="nav-item" data-group="Cómo funciona" href="#ciclos"><span class="ms">autorenew</span>1ª vez vs. Figma cambió</a>
+		<a class="nav-item" data-group="Cómo funciona" href="#merge"><span class="ms">call_merge</span>Quién manda</a>
+		<a class="nav-item" data-group="Cómo funciona" href="#ambientes"><span class="ms">dns</span>Ambientes y ramas</a>
+		<a class="nav-item" data-group="Cómo funciona" href="#estados"><span class="ms">fact_check</span>Estados</a>
+		<div class="nav-sep"></div>
+		<div class="nav-title">Skills</div>
+		<a class="nav-item code" data-group="Skills" href="#s-maquetar"><span class="ms">design_services</span>/maquetar-figma</a>
+		<a class="nav-item code" data-group="Skills" href="#s-entregar"><span class="ms">send</span>/entregar-dev</a>
+		<a class="nav-item code" data-group="Skills" href="#s-pr"><span class="ms">rocket_launch</span>/crear-pr</a>
+		<a class="nav-item" data-group="Skills" href="#s-aux"><span class="ms">construction</span>Auxiliares <small>( de apoyo )</small></a>
+		<div class="nav-sep"></div>
+		<div class="nav-title">Referencia</div>
+		<a class="nav-item" data-group="Referencia" href="#ejemplo"><span class="ms">route</span>Ejemplo</a>
+		<a class="nav-item" data-group="Referencia" href="#carpetas"><span class="ms">folder_open</span>Carpetas y config</a>
+		<a class="nav-item" data-group="Referencia" href="#comandos"><span class="ms">terminal</span>Comandos</a>
+		<a class="nav-item" data-group="Referencia" href="#problemas"><span class="ms">support</span>Problemas comunes</a>
+	</nav>
+</aside>
+
+<div class="pane">
+<header class="pane-top">
+	<button class="icon-btn menu-btn" type="button" id="open-nav" aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false"><span class="ms">menu</span></button>
+	<nav class="crumbs" aria-label="Ruta"><span>Mailings</span><span class="ms">chevron_right</span><span id="crumb-group">Empezar</span><span class="ms">chevron_right</span><b id="crumb-leaf">Qué es</b></nav>
+	<div class="top-actions">
+		<button class="btn-outlined" type="button" id="theme" aria-label="Cambiar tema"><span class="ms">dark_mode</span><span class="t">Tema</span></button>
+	</div>
+</header>
 <main>
-	<div class="topbar">
-		<button type="button" id="open-menu" aria-label="Abrir menú">☰ Menú</button>
-		<span class="where" id="where">Inicio</span>
+
+<!-- ================= INICIO ================= -->
+<section id="inicio" class="hero">
+	<div class="page-head">
+		<span class="page-kicker">Documentación · generate-mailing</span>
+		<h1 class="page-title">Flujo de <span>Mailings</span></h1>
+		<p class="body-l">De Figma a cada ambiente, sin pisar el trabajo del dev. Convierte diseños de Figma en mailings HTML bilingües, compatibles con cualquier cliente de correo, y los lleva al repo <strong>Intelica.Bucket</strong> en dev, qa y prd con <strong>tres skills de Claude Code</strong>.</p>
+		<div class="status-row">
+			<span class="st-chip done"><span class="ms">verified_user</span>Respeta los cambios del dev</span>
+			<span class="st-sep"></span>
+			<span class="st-chip"><span class="ms">translate</span>EN + ES</span>
+			<span class="st-chip"><span class="ms">image</span>.png / .jpg</span>
+			<span class="st-chip"><span class="ms">account_tree</span>dev · qa · prd</span>
+		</div>
 	</div>
 
-	<div class="content">
-
-		<section id="inicio" class="hero" aria-labelledby="t-inicio">
-			<span class="eyebrow">new-mailings · Claude Code</span>
-			<h1 id="t-inicio">Flujo de <span>Mailings</span></h1>
-			<p class="lede">Cómo pasamos dos diseños de Figma (inglés y español) a correos HTML listos para cada ambiente. Cada módulo es un proyecto, hay una carpeta por etapa y una subcarpeta por idioma, y todo se mueve con tres skills.</p>
-			<div class="chips">
-				<span class="chip"><i></i>Node + <code>npm install</code></span>
-				<span class="chip"><i></i>MCP de Figma conectado</span>
-				<span class="chip"><i></i>Microsoft Edge</span>
-				<span class="chip"><i></i>Imágenes <code>.png</code> / <code>.jpg</code></span>
-			</div>
-			<div class="quick">
-				<a href="#sk-maquetar"><span class="step">PASO 1</span><span class="cmdname">/maquetar-figma</span><p>Figma EN + ES → maqueta por idioma e imágenes .png/.jpg.</p></a>
-				<a href="#sk-entregar"><span class="step">PASO 2</span><span class="cmdname">/entregar-dev</span><p>HTML con URLs de PRD para el desarrollador.</p></a>
-				<a href="#sk-publicar"><span class="step">PASO 3</span><span class="cmdname">/publicar-ambientes</span><p>Una versión por ambiente (dev, qa, prd) e idioma.</p></a>
-			</div>
-		</section>
-
-		<section id="proyectos" aria-labelledby="t-proyectos">
-			<div class="head reveal">
-				<span class="eyebrow">Organización</span>
-				<h2 id="t-proyectos">Un proyecto por módulo</h2>
-			</div>
-			<p class="reveal">Cada maquetador recibe un Figma con los mailings de un módulo, por ejemplo alerts. Cada módulo es un <strong>proyecto</strong>: una carpeta <code>mailings-&lt;nombre&gt;/</code> en la raíz del repositorio. <code>/maquetar-figma</code> pregunta el proyecto: si la carpeta existe, trabaja ahí mismo; si no, la crea con todas sus subcarpetas.</p>
-<div class="tree reveal" role="list" aria-label="Estructura de carpetas">
-				<div class="row root" role="listitem"><span class="name"><b>mailings-alerts/</b></span><span class="desc">un proyecto = un módulo</span></div>
-				<div class="row" role="listitem"><span class="name"><i>├─</i><em>proyecto.json</em></span><span class="desc">{ "nombre": "alerts", "carpetaImagenes": "alerts/" }</span></div>
-				<div class="row" role="listitem"><span class="name"><i>├─</i><b>1_maqueta/</b><small>en·es</small></span><span class="desc">maquetas + .txt de observaciones</span></div>
-				<div class="row" role="listitem"><span class="name"><i>├─</i><b>2_entrega/</b><small>en·es</small></span><span class="desc">HTML para el desarrollador</span></div>
-				<div class="row" role="listitem"><span class="name"><i>├─</i><b>3_integrado/</b><small>en·es</small></span><span class="desc">HTML devuelto con variables</span></div>
-				<div class="row" role="listitem"><span class="name"><i>├─</i><b>4_bucket/</b><small>dev·qa·prd</small></span><span class="desc">versión final por ambiente e idioma</span></div>
-				<div class="row" role="listitem"><span class="name"><i>├─</i><b>img/</b></span><span class="desc">solo .png/.jpg optimizados del proyecto</span></div>
-				<div class="row" role="listitem"><span class="name"><i>├─</i><b>trash/</b></span><span class="desc">papelera</span></div>
-				<div class="row" role="listitem"><span class="name"><i>└─</i><b>audit/</b></span><span class="desc">auditorías de Figma y del HTML (páginas con fecha, Word)</span></div>
-				<div class="row root sep" role="listitem"><span class="name"><b>ref/</b></span><span class="desc">referencias compartidas por todos los proyectos</span></div>
-				<div class="row root" role="listitem"><span class="name"><b>scripts/</b></span><span class="desc">optimizar.mjs · rutas.mjs · proyecto.mjs</span></div>
-				<div class="row root" role="listitem"><span class="name"><b>ambientes.json</b></span><span class="desc">URLs de dev, qa y prd (comunes a todos)</span></div>
-			</div>
-			<div class="head reveal" style="margin-top:22px">
-				<h3>Carpeta destino de imágenes</h3>
-			</div>
-			<p class="reveal">En el repo del bucket, las imágenes de cada proyecto no van sueltas en <code>img/</code>: van en una subcarpeta propia. Esa subcarpeta se guarda en <code>proyecto.json</code> como <code>carpetaImagenes</code>. <code>/maquetar-figma</code> la pregunta la primera vez y después solo pide confirmarla. La URL de <code>/entregar-dev</code> y <code>/publicar-ambientes</code> se arma así:</p>
-			<div class="url reveal">
-				<span class="a"><small>Ambiente · ambientes.json</small>https://itl-0003-portal-dev-s3-pub-templates-03.s3.eu-south-2.amazonaws.com/img/</span>
-				<span class="plus">+</span>
-				<span class="b"><small>proyecto.json</small>alerts/</span>
-				<span class="plus">+</span>
-				<span class="p"><small>Imagen</small>e-logo-incontrol.png</span>
-			</div>
-			<p class="note reveal">Por eso, al subir las imágenes al bucket hay que copiarlas en <code>img/alerts/</code>. En local, las maquetas siguen usando <code>../../img/</code> dentro de su proyecto.</p>
-		</section>
-
-		<section id="flujo" aria-labelledby="t-flujo">
-			<div class="head reveal">
-				<span class="eyebrow">El recorrido</span>
-				<h2 id="t-flujo">Cuatro etapas, una carpeta por etapa</h2>
-			</div>
-			<p class="reveal">Todo ocurre dentro de la carpeta del proyecto. Cada etapa deja su resultado en su carpeta numerada, dentro de la subcarpeta de su idioma (<code>en/</code> o <code>es/</code>). El número es el orden real del proceso: el HTML nunca salta una etapa.</p>
-			<div class="track reveal" role="list">
-				<div class="station st1" role="listitem">
-					<div class="dot">1</div>
-					<span class="folder">1_maqueta/<span class="langs">en · es</span></span>
-					<span class="who">Maqueta desde Figma, con imágenes optimizadas en <code>.png</code>/<code>.jpg</code> y el <code>.txt</code> de observaciones.</span>
-					<span class="skill">/maquetar-figma</span>
-				</div>
-				<div class="station st2" role="listitem">
-					<div class="dot">2</div>
-					<span class="folder">2_entrega/<span class="langs">en · es</span></span>
-					<span class="who">HTML para el desarrollador, con las imágenes en URL de PRD.</span>
-					<span class="skill">/entregar-dev</span>
-				</div>
-				<div class="station st3" role="listitem">
-					<div class="dot">3</div>
-					<span class="folder">3_integrado/<span class="langs">en · es</span></span>
-					<span class="who">Devuelto por el desarrollador, con las variables agregadas.</span>
-					<span class="skill human">lo guardas tú</span>
-				</div>
-				<div class="station st4" role="listitem">
-					<div class="dot">4</div>
-					<span class="folder">4_bucket/<span class="langs">dev · qa · prd / en · es</span></span>
-					<span class="who">Una versión por ambiente e idioma, lista para subir.</span>
-					<span class="skill">/publicar-ambientes</span>
-				</div>
-			</div>
-			<div class="callout reveal">
-				<span class="mark">↺</span>
-				<p><strong>Entre la etapa 2 y la 3 trabaja el desarrollador.</strong> Recibe los dos HTML de <code>2_entrega/</code>, agrega las variables y te los devuelve. Guardas cada uno en <code>3_integrado/</code>, en la carpeta de su idioma, y ahí haces los ajustes visuales que falten. Un mailing solo informativo, sin variables, también pasa por <code>3_integrado/</code>.</p>
-			</div>
-		</section>
-
-		<section id="carpetas" aria-labelledby="t-carpetas">
-			<div class="head reveal">
-				<span class="eyebrow">Dónde está cada cosa</span>
-				<h2 id="t-carpetas">Carpetas de un proyecto</h2>
-			</div>
-			<p class="reveal">Cada carpeta de HTML tiene una subcarpeta por idioma, también dentro de cada ambiente del bucket. El archivo se llama igual en ambos idiomas.</p>
-			<div class="table-wrap reveal">
-				<table>
-					<thead><tr><th>Carpeta</th><th>Contenido</th><th>Rutas de imágenes</th></tr></thead>
-					<tbody>
-						<tr><td><span class="mono">proyecto.json</span></td><td><code>carpetaImagenes</code>: subcarpeta de <code>img/</code> en el bucket (ej. <code>alerts/</code>). Se pregunta la primera vez.</td><td>—</td></tr>
-						<tr><td><span class="mono">1_maqueta/en · es/</span></td><td><code>&lt;nombre&gt;-local.html</code>: la maqueta generada desde Figma. <code>&lt;nombre&gt;-local.txt</code>: observaciones para diseño (erratas, fuentes, pendientes).</td><td>Relativas <code>../../img/</code></td></tr>
-						<tr><td><span class="mono">2_entrega/en · es/</span></td><td><code>&lt;nombre&gt;.html</code> para el desarrollador</td><td>PRD + <code>carpetaImagenes</code></td></tr>
-						<tr><td><span class="mono">3_integrado/en · es/</span></td><td><code>&lt;nombre&gt;.html</code> devuelto por el desarrollador, con variables</td><td>Las que traiga</td></tr>
-						<tr><td><span class="mono">4_bucket/</span></td><td><code>dev/</code>, <code>qa/</code>, <code>prd/</code>, cada uno con <code>en/</code> y <code>es/</code>: el HTML final por ambiente e idioma</td><td>Ambiente + <code>carpetaImagenes</code></td></tr>
-						<tr><td><span class="mono">img/</span></td><td><strong>Solo <code>.png</code>/<code>.jpg</code> optimizados</strong> del proyecto. Las que cambian por idioma llevan sufijo <code>-en</code> / <code>-es</code>.</td><td>—</td></tr>
-						<tr><td><span class="mono">trash/</span></td><td>Papelera. Ningún skill la usa.</td><td>—</td></tr>
-						<tr><td><span class="mono">audit/</span></td><td>Auditorías: <code>auditoria-figma-AAAA-MM-DD.html</code> y <code>auditoria-html-AAAA-MM-DD.html</code> (solo HTML, con los datos embebidos), las antiguas <code>observaciones-*.html</code> y documentos para producto. Nunca se sobrescriben.</td><td>—</td></tr>
-					</tbody>
-				</table>
-			</div>
-			<p class="note reveal">En la raíz quedan <code>ref/</code> (referencias compartidas), <code>ambientes.json</code> y <code>scripts/</code>: <code>optimizar.mjs</code> (PNG/JPG → <code>.png</code> o <code>.jpg</code> optimizado), <code>rutas.mjs</code> (entrega y publicación), <code>proyecto.mjs</code> (resuelve la carpeta del proyecto) y <code>auditoria/</code> (motor de <code>/auditar-figma</code> y <code>/auditar-html</code>).</p>
-		</section>
-
-		<section id="skills" aria-labelledby="t-skills">
-			<div class="head reveal">
-				<span class="eyebrow">Cómo se usa</span>
-				<h2 id="t-skills">Los skills</h2>
-			</div>
-			<p class="reveal">Se invocan en Claude Code escribiendo su nombre. Cada uno te pregunta solo lo necesario y, al terminar, te indica el siguiente paso.</p>
-
-			<div class="skills">
-				<article class="skill-card reveal" id="sk-maquetar">
-					<div class="skill-head">
-						<span class="skill-name">/maquetar-figma<span class="tag main">paso 1</span></span>
-						<span class="io">Figma EN + ES → <b>1_maqueta/en · es</b> + <b>.png/.jpg</b></span>
-					</div>
-					<div class="cols">
-						<div>
-							<div class="label">Te pide</div>
-							<ul>
-								<li><strong>Proyecto</strong> (ej. <code>alerts</code> → <code>mailings-alerts/</code>). Muestra los que ya existen.</li>
-								<li><strong>Carpeta destino de imágenes</strong> en el bucket (ej. <code>alerts/</code>). Si el proyecto ya la tiene, solo pide confirmarla.</li>
-								<li><strong>Dos links de Figma</strong> con <em>Copy link to selection</em>, uno del frame en inglés y otro del frame en español. Seleccionando solo el frame del mailing.</li>
-								<li><strong>Nombre del mailing</strong> con guiones entre partes y camelCase dentro de cada parte: <code>alert-newFees</code>, <code>alerts-optOut-freeTrial</code>.</li>
-							</ul>
-						</div>
-						<div>
-							<div class="label">Qué hace</div>
-							<ol>
-								<li>Revisa todas las maquetas de <code>ref/</code> y toma su estructura de tablas, comentarios y estilos.</li>
-								<li>Lee el diseño en inglés por secciones y revisa que las fuentes sean Arial. Del español toma los textos y detecta si alguna sección cambia de medida.</li>
-								<li>Te muestra qué bloque usará para cada sección de Figma.</li>
-								<li>Propone sugerencias y espera tu aprobación.</li>
-								<li>Exporta las imágenes a 2x y las guarda <strong>optimizadas como <code>.png</code> o <code>.jpg</code></strong> (el que pese menos) con prefijo <code>e-</code>. Las iguales en ambos idiomas se exportan una vez; las que llevan texto, una por idioma.</li>
-								<li>Escribe un HTML y un <code>.txt</code> por idioma, los abre con Edge y compara cada uno con su Figma.</li>
-							</ol>
-						</div>
-					</div>
-					<p class="note">Calidad de imagen: prueba calidades de <strong>75 a 100</strong> y, por formato, elige la más baja sin pérdida visible (PSNR de <strong>40 dB o más</strong>). Compara PNG sin pérdida, PNG con paleta y JPG (este solo si la imagen no usa transparencia) y usa el más liviano. Nunca <code>.webp</code>: Outlook de escritorio para Windows no lo muestra.</p>
-				</article>
-
-				<article class="skill-card reveal" id="sk-entregar">
-					<div class="skill-head">
-						<span class="skill-name">/entregar-dev<span class="tag main">paso 2</span></span>
-						<span class="io">1_maqueta/ → <b>2_entrega/en · es</b></span>
-					</div>
-					<div class="cols">
-						<div>
-							<div class="label">Te pide</div>
-							<ul><li>El proyecto y qué mailing de <code>1_maqueta/</code> entregar.</li></ul>
-						</div>
-						<div>
-							<div class="label">Qué hace</div>
-							<ul>
-								<li>Genera un HTML por idioma con las imágenes en la URL de PRD + <code>carpetaImagenes</code> (ej. <code>…/img/alerts/</code>), para que el desarrollador vea el render.</li>
-								<li>Si alguna imagen no es <code>.png</code>/<code>.jpg</code> o no está en el <code>img/</code> del proyecto, no genera nada y te la lista.</li>
-								<li>Lista las imágenes que deben estar subidas en PRD, en <code>img/&lt;carpetaImagenes&gt;</code>.</li>
-							</ul>
-						</div>
-					</div>
-					<div class="cmd"><pre>npm run mail:entregar -- --proyecto alerts --nombre &lt;nombre&gt;
-<span class="c"># solo un idioma</span>
-npm run mail:entregar -- --proyecto alerts --nombre &lt;nombre&gt; --idioma es</pre><button class="copy" type="button">Copiar</button></div>
-				</article>
-
-				<article class="skill-card reveal" id="sk-publicar">
-					<div class="skill-head">
-						<span class="skill-name">/publicar-ambientes<span class="tag main">paso 3</span></span>
-						<span class="io">3_integrado/ → <b>4_bucket/dev · qa · prd</b></span>
-					</div>
-					<div class="cols">
-						<div>
-							<div class="label">Te pide</div>
-							<ul>
-								<li>El proyecto y qué mailing de <code>3_integrado/</code> publicar.</li>
-								<li>Qué ambientes e idiomas. Por defecto, todos.</li>
-							</ul>
-						</div>
-						<div>
-							<div class="label">Qué hace</div>
-							<ul>
-								<li>Lista las variables de cada idioma para que confirmes que es la versión del desarrollador y que coinciden entre <code>en</code> y <code>es</code>.</li>
-								<li>Cambia <strong>solo las URLs de imágenes</strong> por las del ambiente + <code>carpetaImagenes</code>. No toca variables ni contenido, y no duplica la subcarpeta si el HTML ya la trae.</li>
-								<li>Rechaza archivos que no estén en <code>3_integrado/en/</code> o <code>3_integrado/es/</code>.</li>
-							</ul>
-						</div>
-					</div>
-					<div class="cmd"><pre>npm run mail:publicar -- --proyecto alerts --nombre &lt;nombre&gt;
-<span class="c"># solo un ambiente</span>
-npm run mail:publicar -- --proyecto alerts --nombre &lt;nombre&gt; --env qa</pre><button class="copy" type="button">Copiar</button></div>
-				</article>
-
-				<article class="skill-card reveal" id="sk-optimizar">
-					<div class="skill-head">
-						<span class="skill-name">/optimizar-imagenes<span class="tag">auxiliar</span></span>
-						<span class="io">PNG/JPG suelto → <b>.png/.jpg</b> en img/</span>
-					</div>
-					<div class="cols">
-						<div>
-							<div class="label">Te pide</div>
-							<ul><li>El proyecto, qué imágenes optimizar y con qué nombre deben quedar.</li></ul>
-						</div>
-						<div>
-							<div class="label">Qué hace</div>
-							<ul>
-								<li>Agrega o reemplaza imágenes después de maquetar: una imagen corregida por diseño, un logo nuevo.</li>
-								<li>Los originales nunca se guardan en <code>img/</code>.</li>
-								<li>Elige por imagen el formato más liviano: PNG con paleta, PNG sin pérdida o JPG (solo sin transparencia).</li>
-								<li><code>--force</code> reemplaza la imagen con ese nombre en cualquier extensión y borra la anterior. Si la extensión cambió, actualiza el <code>src</code> en las maquetas.</li>
-							</ul>
-						</div>
-					</div>
-					<div class="cmd"><pre>npm run img:optimizar -- --proyecto alerts --dir &lt;carpeta-con-png&gt;
-<span class="c"># reemplazar una imagen existente (borra la anterior)</span>
-npm run img:optimizar -- --proyecto alerts --files &lt;ruta&gt;/e-banner-es.png --force</pre><button class="copy" type="button">Copiar</button></div>
-				</article>
-
-				<article class="skill-card reveal" id="sk-auditar-figma">
-					<div class="skill-head">
-						<span class="skill-name">/auditar-figma<span class="tag">solo a pedido</span></span>
-						<span class="io">.txt → <b>auditoría del diseño</b> en audit/</span>
-					</div>
-					<div class="cols">
-						<div>
-							<div class="label">Te pide</div>
-							<ul>
-								<li>El proyecto.</li>
-								<li>Qué mailings incluir, con <strong>casillas</strong>. Cada uno indica si es nuevo o en qué fecha ya se auditó.</li>
-							</ul>
-						</div>
-						<div>
-							<div class="label">Qué hace</div>
-							<ul>
-								<li>Errores del <strong>diseño de Figma</strong>, para que diseño y contenido los corrijan en Figma: erratas, textos sin traducir o copiados, tú/usted, fuentes que no son Arial.</li>
-								<li><strong>Espaciados = corregir</strong>: espacios dobles o que faltan y bloques repetidos con distinto interlineado o tamaño.</li>
-								<li>Mailing fijo a la izquierda y observaciones a la derecha, con una línea animada que apunta al lugar del correo. Faltas de ortografía en cian.</li>
-								<li>Guarda <code>&lt;proyecto&gt;/audit/auditoria-figma-AAAA-MM-DD.html</code>. Nunca sobrescribe: si ya hay una ese día, agrega <code>-2</code>, <code>-3</code>…</li>
-							</ul>
-						</div>
-					</div>
-				</article>
-
-				<article class="skill-card reveal" id="sk-auditar-html">
-					<div class="skill-head">
-						<span class="skill-name">/auditar-html<span class="tag">solo a pedido</span></span>
-						<span class="io">HTML de una etapa → <b>auditoría del HTML</b> en audit/</span>
-					</div>
-					<div class="cols">
-						<div>
-							<div class="label">Te pide</div>
-							<ul>
-								<li>El proyecto y la <strong>etapa</strong>: <code>1_maqueta</code>, <code>2_entrega</code>, <code>3_integrado</code> o <code>4_bucket/&lt;env&gt;</code>.</li>
-								<li>Qué mailings incluir, con <strong>casillas</strong>.</li>
-							</ul>
-						</div>
-						<div>
-							<div class="label">Qué hace</div>
-							<ul>
-								<li>Errores del <strong>HTML generado</strong>, que se corrigen en el HTML: diferencias con Figma (render medido al pixel), compatibilidad con Outlook/Gmail/iOS, peso &lt; 102 KB, imágenes, links, variables y estructura EN vs ES.</li>
-								<li>Ofrece corregir los errores encontrados (con tu aprobación) y los marca como corregidos.</li>
-								<li>Misma página scrollytelling, con la línea del HTML de cada hallazgo.</li>
-								<li>Guarda <code>&lt;proyecto&gt;/audit/auditoria-html-AAAA-MM-DD.html</code>.</li>
-							</ul>
-						</div>
-					</div>
-					<div class="cmd"><pre><span class="c"># también se pueden correr solos</span>
-node scripts/auditoria/revisar-html.cjs --proyecto alerts --mailing alert-newFees --etapa 1_maqueta
-node scripts/auditoria/comparar-render.cjs --html &lt;archivo.html&gt; --figma &lt;screenshot.png&gt; --out &lt;carpeta&gt;</pre><button class="copy" type="button">Copiar</button></div>
-				</article>
-			</div>
-		</section>
-
-		<section id="reglas" aria-labelledby="t-reglas">
-			<div class="head reveal">
-				<span class="eyebrow">Al maquetar</span>
-				<h2 id="t-reglas">Manda Figma</h2>
-			</div>
-			<p class="reveal">El diseño se respeta tal cual. Las sugerencias del skill son informativas y solo se aplican si las apruebas.</p>
-			<div class="rules">
-				<div class="rule reveal"><h3>Cada idioma con su diseño</h3><p>Los textos en inglés y español salen de su propio link de Figma. El skill no traduce.</p></div>
-				<div class="rule reveal"><h3>Todo en Arial</h3><p>Si Figma trae otra fuente, el skill te avisa para que lo corrija el diseñador; no la cambia por su cuenta.</p></div>
-				<div class="rule reveal"><h3>Esquinas redondeadas</h3><p>Se mantienen. Producto sabe que en Outlook de escritorio se ven rectas.</p></div>
-				<div class="rule reveal"><h3>Enlaces con <code>href="#"</code></h3><p>En botones y textos de acción. Las URLs y las variables las pone el desarrollador; el skill no inventa ninguna.</p></div>
-				<div class="rule reveal"><h3>Dominios y correos como enlace</h3><p>Un dominio escrito en el diseño va con <code>https://</code> y un correo con <code>mailto:</code>, con la misma apariencia: color, peso y sin subrayado.</p></div>
-				<div class="rule reveal"><h3>Solo <code>.png</code> / <code>.jpg</code></h3><p>Optimizados, el formato que pese menos; nunca <code>.webp</code> (Outlook de escritorio no lo muestra). Ilustraciones compuestas en una sola imagen; íconos repetidos, un <code>.png</code> transparente reutilizado.</p></div>
-			</div>
-		</section>
-
-		<section id="ambientes" aria-labelledby="t-ambientes">
-			<div class="head reveal">
-				<span class="eyebrow">Configuración</span>
-				<h2 id="t-ambientes">URLs por ambiente</h2>
-			</div>
-			<p class="reveal">Viven en <code>ambientes.json</code>, en la raíz del repositorio, y son comunes a todos los proyectos. Si cambia un bucket, se edita solo ese archivo; los skills no preguntan URLs. A cada URL se le agrega la <code>carpetaImagenes</code> del <code>proyecto.json</code> (ej. <code>alerts/</code>).</p>
-			<div class="table-wrap reveal">
-				<table>
-					<thead><tr><th>Ambiente</th><th>URL base de imágenes</th></tr></thead>
-					<tbody>
-						<tr><td><span class="mono">dev</span></td><td class="mono" style="overflow-wrap:anywhere">https://itl-0003-portal-dev-s3-pub-templates-03.s3.eu-south-2.amazonaws.com/img/</td></tr>
-						<tr><td><span class="mono">qa</span></td><td class="mono" style="overflow-wrap:anywhere">https://itl-0003-portal-qa-s3-pub-templates-02.s3.eu-south-2.amazonaws.com/img/</td></tr>
-						<tr><td><span class="mono">prd</span> <span class="chip" style="padding:2px 8px">entrega</span></td><td class="mono" style="overflow-wrap:anywhere">https://itl-0003-portal-prd-s3-pub-templates-02.s3.eu-south-2.amazonaws.com/img/</td></tr>
-					</tbody>
-				</table>
-			</div>
-			<p class="note reveal"><code>"entrega": "prd"</code> define qué URLs lleva el HTML que recibe el desarrollador, y <code>"idiomas": ["en", "es"]</code> define las subcarpetas de idioma.</p>
-		</section>
-
-		<section id="ejemplo" aria-labelledby="t-ejemplo">
-			<div class="head reveal">
-				<span class="eyebrow">De principio a fin</span>
-				<h2 id="t-ejemplo">Ejemplo: alert-newFees</h2>
-			</div>
-			<div class="example reveal">
-				<div class="ex-step"><span class="what">/maquetar-figma</span><span class="out">proyecto alerts · carpeta alerts/ → mailings-alerts/1_maqueta/en · es/alert-newFees-local.html</span></div>
-				<div class="ex-step"><span class="what">/entregar-dev</span><span class="out">mailings-alerts/2_entrega/en · es/alert-newFees.html</span></div>
-				<div class="ex-step manual"><span class="what">Subes las imágenes a PRD en img/alerts/ y envías los dos HTML</span><span class="out">el desarrollador agrega variables</span></div>
-				<div class="ex-step manual"><span class="what">Guardas lo que devuelve</span><span class="out">mailings-alerts/3_integrado/en · es/alert-newFees.html</span></div>
-				<div class="ex-step"><span class="what">/publicar-ambientes</span><span class="out">mailings-alerts/4_bucket/dev · qa · prd/en · es/alert-newFees.html</span></div>
-			</div>
-		</section>
-
-		<section id="refs" aria-labelledby="t-refs">
-			<div class="head reveal">
-				<span class="eyebrow">Mejorar el resultado</span>
-				<h2 id="t-refs">Agregar referencias</h2>
-			</div>
-			<p class="reveal">Copia a <code>ref/</code> el HTML de un mailing aprobado para que <code>/maquetar-figma</code> aprenda nuevos patrones: tablas de datos, varias columnas u otros pies. Esa carpeta es común a todos los proyectos. El skill revisa todos sus archivos en cada maquetación y usa como base el más parecido al diseño.</p>
-		</section>
-
-		<section id="problemas" aria-labelledby="t-problemas">
-			<div class="head reveal">
-				<span class="eyebrow">Si algo falla</span>
-				<h2 id="t-problemas">Problemas comunes</h2>
-			</div>
-			<div class="table-wrap reveal">
-				<table>
-					<thead><tr><th>Mensaje o síntoma</th><th>Qué hacer</th></tr></thead>
-					<tbody>
-						<tr><td><code>No existe el proyecto mailings-x/</code></td><td>Revisa el nombre (<code>--proyecto alerts</code>) o crea el proyecto con <code>/maquetar-figma</code>.</td></tr>
-						<tr><td><code>"carpetaImagenes" debe ser…</code></td><td>Corrige <code>proyecto.json</code>: por ejemplo <code>"alerts/"</code>, sin <code>/</code> al inicio.</td></tr>
-						<tr><td><code>Todas las imágenes deben ser .png o .jpg</code></td><td>La maqueta apunta a otro formato (ej. un <code>.webp</code>): optimiza la imagen con <code>/optimizar-imagenes</code> y cambia el <code>src</code> a la extensión que eligió.</td></tr>
-						<tr><td><code>Faltan en mailings-x/img/</code></td><td>La maqueta usa una imagen que no está en el <code>img/</code> del proyecto: expórtalo de nuevo o corrige el <code>src</code>.</td></tr>
-						<tr><td><code>Ya existen en img/ (usa --force…)</code></td><td>Hay una imagen con ese nombre (en cualquier extensión). Si es otra imagen, renombra el original; si es la misma actualizada, usa <code>--force</code> (reemplaza y borra la anterior).</td></tr>
-						<tr><td><code>Se publica solo desde 3_integrado/…</code></td><td>Guarda primero el HTML del desarrollador en <code>3_integrado/en/</code> o <code>3_integrado/es/</code>.</td></tr>
-						<tr><td><code>tiene lang="en" pero está en es/</code></td><td>El HTML quedó en la carpeta del otro idioma o tiene un <code>lang</code> incorrecto.</td></tr>
-						<tr><td><code>Ambiente "x" no está en ambientes.json</code></td><td>Usa <code>dev</code>, <code>qa</code> o <code>prd</code>, o agrega el ambiente al JSON.</td></tr>
-						<tr><td>Figma tarda o devuelve solo la estructura</td><td>Copia el link seleccionando solo el frame del mailing; el skill pide el detalle por secciones.</td></tr>
-						<tr><td>No se ve el render de <code>2_entrega/</code></td><td>Las imágenes aún no están subidas en <code>img/&lt;carpetaImagenes&gt;</code> del bucket de PRD.</td></tr>
-					</tbody>
-				</table>
-			</div>
-		</section>
-
-		<footer>Proyecto <span class="mono">new-mailings</span> · los skills viven en <span class="mono">.claude/skills/</span> y el detalle completo está en <span class="mono">README.md</span>.</footer>
+	<div class="grid g3" style="margin-top:48px">
+		<div class="card">
+			<span class="icon-tile c-violet"><span class="ms">design_services</span></span>
+			<span class="label step-no">Paso 1 · Maquetar</span>
+			<span class="cmd">/maquetar-figma</span>
+			<p class="body-s">Lee los frames de Figma en inglés y español y arma la maqueta HTML con sus imágenes.</p>
+		</div>
+		<div class="card">
+			<span class="icon-tile c-tertiary"><span class="ms">send</span></span>
+			<span class="label step-no">Paso 2 · Entregar</span>
+			<span class="cmd">/entregar-dev</span>
+			<p class="body-s">Copia la maqueta al bucket en cada ambiente. Si el dev ya la editó, aplica solo lo nuevo de Figma.</p>
+		</div>
+		<div class="card">
+			<span class="icon-tile c-success"><span class="ms">rocket_launch</span></span>
+			<span class="label step-no">Paso 3 · Publicar</span>
+			<span class="cmd">/crear-pr</span>
+			<p class="body-s">Abre un pull request por ambiente, con el mismo título y comentario en todos.</p>
+		</div>
 	</div>
+</section>
+
+<!-- ================= QUÉ SKILL ================= -->
+<section id="que-skill">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">help</span>Guía rápida</span>
+		<h2 class="headline">¿Qué skill uso?</h2>
+		<p class="body-l">Pídeselo a Claude con tus palabras o escribe el comando.</p>
+	</div>
+	<div class="list">
+		<a href="#s-maquetar"><span class="lead-icon c-violet"><span class="ms">draw</span></span><span><span class="t">Tengo un diseño nuevo en Figma</span><span class="s">o Figma cambió y hay que volver a maquetar</span></span><span class="pill c-violet">/maquetar-figma</span></a>
+		<a href="#s-entregar"><span class="lead-icon c-tertiary"><span class="ms">send</span></span><span><span class="t">Quiero pasar la maqueta al bucket</span><span class="s">a todos los ambientes, a uno o a la rama del dev</span></span><span class="pill c-tertiary">/entregar-dev</span></a>
+		<a href="#s-pr"><span class="lead-icon c-success"><span class="ms">merge_type</span></span><span><span class="t">Quiero abrir los pull requests</span><span class="s">mismo título y comentario para dev, qa y prd</span></span><span class="pill c-success">/crear-pr</span></a>
+		<a href="#s-aux"><span class="lead-icon c-neutral"><span class="ms">photo_size_select_large</span></span><span><span class="t">Diseño me mandó una imagen corregida</span><span class="s">o quiero recomprimir imágenes</span></span><span class="pill c-neutral">/optimizar-imagenes</span></a>
+		<a href="#s-aux"><span class="lead-icon c-neutral"><span class="ms">spellcheck</span></span><span><span class="t">Producto pide un reporte del diseño</span><span class="s">erratas, traducciones, fuentes, espaciados</span></span><span class="pill c-neutral">/auditar-figma</span></a>
+		<a href="#s-aux"><span class="lead-icon c-neutral"><span class="ms">code_blocks</span></span><span><span class="t">Quiero revisar la calidad del HTML</span><span class="s">fidelidad, Outlook y Gmail, peso, links</span></span><span class="pill c-neutral">/auditar-html</span></a>
+	</div>
+</section>
+
+<!-- ================= FLUJO ================= -->
+<section id="flujo">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">conversion_path</span>Visión general</span>
+		<h2 class="headline">El flujo, de principio a fin</h2>
+		<p class="body-l">Hay dos repos. En <strong>este repo</strong> se maqueta. En <strong>Intelica.Bucket</strong> vive la versión real que usa el sistema, y allí trabaja el dev.</p>
+	</div>
+
+	<div class="flow block">
+		<div class="stage">
+			<span class="icon-tile c-violet"><span class="ms">palette</span></span>
+			<span class="title-m">Figma</span>
+			<span class="label where">Diseño</span>
+			<ul><li>Un frame en inglés</li><li>Un frame en español</li></ul>
+		</div>
+		<div class="stage">
+			<span class="icon-tile c-primary"><span class="ms">view_quilt</span></span>
+			<span class="title-m">Maqueta</span>
+			<span class="pill c-violet via">/maquetar-figma</span>
+			<ul><li><code>1_maqueta/en|es/</code></li><li><code>img/</code></li></ul>
+		</div>
+		<div class="stage">
+			<span class="icon-tile c-tertiary"><span class="ms">inventory_2</span></span>
+			<span class="title-m">Entrega + bucket</span>
+			<span class="pill c-tertiary via">/entregar-dev</span>
+			<ul><li><code>2_entrega/en|es/</code></li><li>Commit en cada rama del bucket</li></ul>
+		</div>
+		<div class="stage">
+			<span class="icon-tile c-success"><span class="ms">cloud_upload</span></span>
+			<span class="title-m">PR y S3</span>
+			<span class="pill c-success via">/crear-pr</span>
+			<ul><li>Un PR por ambiente</li><li>Al hacer merge se despliega</li></ul>
+		</div>
+	</div>
+
+	<div class="lanes block">
+		<div class="lane-head label"><span>Ambiente</span><span>Rama de trabajo</span><span></span><span>Rama de ambiente</span><span></span><span>Destino</span></div>
+		<div class="lane">
+			<span class="tag c-success env">dev</span>
+			<div class="node"><b>&lt;mod&gt;_development</b><small>la crea /entregar-dev</small></div>
+			<span class="arrow"><span class="ms">arrow_forward</span></span>
+			<div class="node"><b>development</b><small>vía PR</small></div>
+			<span class="arrow"><span class="ms">arrow_forward</span></span>
+			<div class="node s3"><b>S3 dev</b><small>imágenes de dev</small></div>
+		</div>
+		<div class="lane">
+			<span class="tag c-warning env">qa</span>
+			<div class="node"><b>&lt;mod&gt;_qa</b><small>la crea /entregar-dev</small></div>
+			<span class="arrow"><span class="ms">arrow_forward</span></span>
+			<div class="node"><b>qa</b><small>vía PR</small></div>
+			<span class="arrow"><span class="ms">arrow_forward</span></span>
+			<div class="node s3"><b>S3 qa</b><small>imágenes de qa</small></div>
+		</div>
+		<div class="lane">
+			<span class="tag c-tertiary env">prd</span>
+			<div class="node"><b>&lt;mod&gt;_main</b><small>la crea /entregar-dev</small></div>
+			<span class="arrow"><span class="ms">arrow_forward</span></span>
+			<div class="node"><b>main</b><small>vía PR</small></div>
+			<span class="arrow"><span class="ms">arrow_forward</span></span>
+			<div class="node s3"><b>S3 prd</b><small>imágenes de prd</small></div>
+		</div>
+	</div>
+
+	<div class="banner c-primary block">
+		<span class="ms">info</span>
+		<p>Dentro de cada rama, el mailing va en <code>&lt;Fee|Security&gt;/template/email/en|es/</code> y las imágenes en <code>Public/img/&lt;módulo&gt;/</code>. Desde la primera entrega, <strong>la versión del bucket es la verdad</strong>.</p>
+	</div>
+</section>
+
+<!-- ================= CICLOS ================= -->
+<section id="ciclos">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">autorenew</span>Los dos momentos</span>
+		<h2 class="headline">Primera vez vs. “Figma cambió”</h2>
+		<p class="body-l">Los dos momentos usan los mismos skills. Lo que cambia es lo que hace <code>/entregar-dev</code> por dentro.</p>
+	</div>
+	<div class="grid g2 cycle">
+		<div class="card">
+			<span class="icon-tile c-tertiary"><span class="ms">fiber_new</span></span>
+			<h3 class="title-l">Primera vez</h3>
+			<ol>
+				<li><span><code>/maquetar-figma</code> crea la maqueta y las imágenes.</span></li>
+				<li><span><code>/entregar-dev</code> <strong>copia</strong> el mailing al bucket, con la URL de imágenes de cada ambiente.</span></li>
+				<li><span><code>/crear-pr</code> abre los pull requests.</span></li>
+				<li><span>El dev agrega variables y links <strong>en el bucket</strong>.</span></li>
+			</ol>
+		</div>
+		<div class="card">
+			<span class="icon-tile c-violet"><span class="ms">sync</span></span>
+			<h3 class="title-l">Figma cambió</h3>
+			<ol>
+				<li><span><code>/maquetar-figma</code> vuelve a maquetar. No hace falta copiar nada del dev.</span></li>
+				<li><span><code>/entregar-dev</code> <strong>fusiona</strong>: conserva lo del dev y aplica solo lo nuevo de Figma.</span></li>
+				<li><span>Si chocan en la misma línea, Claude lo resuelve y te muestra las dudas.</span></li>
+				<li><span><code>/crear-pr</code> abre o actualiza los PR.</span></li>
+			</ol>
+		</div>
+	</div>
+</section>
+
+<!-- ================= MERGE ================= -->
+<section id="merge">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">call_merge</span>Merge de 3 vías</span>
+		<h2 class="headline">Quién manda en cada cambio</h2>
+		<p class="body-l">En cada ambiente se comparan tres versiones. Los cambios de indentación y de URLs de imágenes no cuentan como cambios.</p>
+	</div>
+
+	<div class="merge block">
+		<div class="inputs">
+			<div class="in c-neutral"><b><span class="ms">history</span>Base</b><small>lo último que se copió a ese ambiente</small></div>
+			<div class="in c-success"><b><span class="ms">person</span>Dev</b><small>el archivo actual en la rama</small></div>
+			<div class="in c-violet"><b><span class="ms">palette</span>Figma</b><small>la entrega nueva</small></div>
+		</div>
+		<span class="joint"><span class="ms">arrow_forward</span></span>
+		<div class="core">
+			<span class="icon-tile c-primary" style="margin:0"><span class="ms">call_merge</span></span>
+			<b>merge de 3 vías</b>
+			<small>compara línea por línea</small>
+		</div>
+		<span class="joint"><span class="ms">arrow_forward</span></span>
+		<div class="outs">
+			<div class="out c-success"><b><span class="ms">check_circle</span>Sin choque</b><small>se escribe y se hace commit</small></div>
+			<div class="out c-warning"><b><span class="ms">warning</span>Conflicto</b><small>no se toca el bucket; Claude lo resuelve contigo</small></div>
+		</div>
+	</div>
+
+	<div class="who block">
+		<div class="card">
+			<span class="icon-tile c-success"><span class="ms">person</span></span>
+			<h3 class="title-l">Manda el dev</h3>
+			<ul>
+				<li>Variables como <code>{Nombre}</code> o <code>{{data.x}}</code></li>
+				<li>Los <code>href</code> y las URLs reales</li>
+				<li>Condicionales y bucles de plantilla</li>
+				<li>Bloques o atributos que agregó</li>
+			</ul>
+		</div>
+		<div class="card">
+			<span class="icon-tile c-violet"><span class="ms">palette</span></span>
+			<h3 class="title-l">Manda Figma</h3>
+			<ul>
+				<li>Textos visibles: títulos, párrafos, botones</li>
+				<li>Imágenes: archivo, tamaño, <code>alt</code></li>
+				<li>Estilos: colores, fuentes, espaciados</li>
+				<li>Bloques nuevos o eliminados del diseño</li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="banner c-warning block">
+		<span class="ms">help_center</span>
+		<p><strong>Sin base:</strong> si un mailing ya estaba en el bucket antes de este flujo, no hay con qué comparar. La primera vez Claude compara a mano y te pregunta lo que no sabe si vino del dev o de Figma. Desde ahí, la base queda guardada.</p>
+	</div>
+</section>
+
+<!-- ================= AMBIENTES ================= -->
+<section id="ambientes">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">dns</span>Destino</span>
+		<h2 class="headline">Al entregar, eliges a dónde va</h2>
+		<p class="body-l">Cada opción escribe en ramas distintas del bucket. Cada ambiente usa las imágenes de su propio S3.</p>
+	</div>
+
+	<div class="grid g3 dest block">
+		<div class="card outlined">
+			<span class="badge-rec">Por defecto</span>
+			<span class="icon-tile c-primary"><span class="ms">select_all</span></span>
+			<h3 class="title-m">Todos los ambientes</h3>
+			<p class="body-s">Las tres ramas de trabajo, cada una con su URL.</p>
+			<span class="mono">sin opciones</span>
+		</div>
+		<div class="card outlined">
+			<span class="icon-tile c-neutral"><span class="ms">filter_alt</span></span>
+			<h3 class="title-m">Uno o varios</h3>
+			<p class="body-s">Por ejemplo, solo dev para probar primero.</p>
+			<span class="mono">--env dev · --env qa,prd</span>
+		</div>
+		<div class="card outlined">
+			<span class="icon-tile c-success"><span class="ms">fork_right</span></span>
+			<h3 class="title-m">La rama del dev</h3>
+			<p class="body-s">Si el dev ya trabaja en su propia rama, se escribe solo ahí.</p>
+			<span class="mono">--rama SCDK-2047 --env dev</span>
+		</div>
+	</div>
+
+	<div class="banner c-primary block">
+		<span class="ms">info</span>
+		<p>A la <strong>rama del dev</strong> nunca se le mezclan <code>development</code>, <code>qa</code> ni <code>main</code>: eso lo decide el dev. El ambiente que indicas define qué URLs de imágenes lleva.</p>
+	</div>
+	<div class="banner c-success block" style="margin-top:20px">
+		<span class="ms">lock</span>
+		<p><strong>Nada se sube sin tu confirmación.</strong> <code>/entregar-dev</code> solo hace commits locales y no cambia la rama en la que estás. <code>/crear-pr</code> sube y abre los PR, pero <strong>nunca hace merge</strong>.</p>
+	</div>
+</section>
+
+<!-- ================= ESTADOS ================= -->
+<section id="estados">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">fact_check</span>Antes de escribir</span>
+		<h2 class="headline">Lo que vas a ver en el plan</h2>
+		<p class="body-l"><code>/entregar-dev</code> siempre muestra primero el plan por ambiente y espera tu confirmación.</p>
+	</div>
+
+	<div class="dtable block">
+		<div class="drow head label"><span>Mailing</span><span>Qué pasa</span></div>
+		<div class="drow"><span class="tag c-primary"><span class="ms">add</span>nuevo</span><span class="txt">No existe en el bucket y se copia. Si hay uno con nombre parecido, te avisa.</span></div>
+		<div class="drow"><span class="tag c-neutral"><span class="ms">drag_handle</span>igual</span><span class="txt">Mismo contenido; solo se ajustan las URLs del ambiente.</span></div>
+		<div class="drow"><span class="tag c-success"><span class="ms">person</span>solo-dev</span><span class="txt">Figma no cambió, así que se conserva la versión del dev.</span></div>
+		<div class="drow"><span class="tag c-violet"><span class="ms">palette</span>figma</span><span class="txt">El dev no lo tocó y entra la entrega nueva.</span></div>
+		<div class="drow"><span class="tag c-tertiary"><span class="ms">call_merge</span>fusionado</span><span class="txt">Cambiaron los dos sin chocar: se fusiona automáticamente.</span></div>
+		<div class="drow"><span class="tag c-warning"><span class="ms">warning</span>conflicto</span><span class="txt">Tocaron las mismas líneas. Claude lo resuelve con la regla de arriba.</span></div>
+		<div class="drow"><span class="tag c-warning"><span class="ms">help_center</span>sin base</span><span class="txt">Existía antes de este flujo; la primera fusión la guía Claude.</span></div>
+	</div>
+
+	<div class="dtable block">
+		<div class="drow head label"><span>Imagen</span><span>Qué pasa</span></div>
+		<div class="drow"><span class="tag c-primary"><span class="ms">add_photo_alternate</span>nueva</span><span class="txt">Se copia a <code>Public/img/&lt;módulo&gt;/</code>.</span></div>
+		<div class="drow"><span class="tag c-tertiary"><span class="ms">swap_horiz</span>se reemplaza</span><span class="txt">Solo cambió la tuya desde la última entrega.</span></div>
+		<div class="drow"><span class="tag c-success"><span class="ms">shield</span>se conserva</span><span class="txt">Solo cambió la del bucket: alguien la actualizó allá.</span></div>
+		<div class="drow"><span class="tag c-warning"><span class="ms">compare</span>distinta</span><span class="txt">Cambió en los dos lados. Se conserva la del bucket y Claude te pregunta.</span></div>
+	</div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="s-maquetar">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">extension</span>Skill 1</span>
+	</div>
+	<div class="skill">
+		<div class="skill-top">
+			<span class="icon-tile c-violet"><span class="ms">design_services</span></span>
+			<div><div class="skill-name">/maquetar-figma</div><p class="body-s">Figma → <code>1_maqueta</code></p></div>
+		</div>
+		<p class="body-l">Arma el mailing HTML con tablas y estilos inline a partir de dos frames de Figma, uno por idioma, siguiendo los patrones de las maquetas de referencia.</p>
+		<div class="skill-io">
+			<div><span class="label"><span class="ms">input</span>Te pide</span>El proyecto, los <strong>links de Figma en inglés y español</strong> (<em>Copy link to selection</em>) y el nombre del mailing. La primera vez, también las carpetas del bucket.</div>
+			<div><span class="label"><span class="ms">output</span>Genera</span>La maqueta de cada idioma, sus imágenes optimizadas y un <code>.txt</code> con observaciones para diseño.</div>
+		</div>
+		<ul>
+			<li><strong>Manda Figma:</strong> tamaños, colores, textos y espaciados tal cual. Las mejoras se proponen y solo se aplican si las apruebas.</li>
+			<li>No traduce: cada idioma sale de su propio frame.</li>
+			<li>Fuentes que no son Arial y erratas van al <code>.txt</code> para que las corrija diseño.</li>
+		</ul>
+		<div class="say"><span class="ms">chat</span>Dile <q>maqueta este mailing</q> y pega los dos links.</div>
+	</div>
+</section>
+
+<section id="s-entregar">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">extension</span>Skill 2</span>
+	</div>
+	<div class="skill">
+		<div class="skill-top">
+			<span class="icon-tile c-tertiary"><span class="ms">send</span></span>
+			<div><div class="skill-name">/entregar-dev</div><p class="body-s"><code>1_maqueta</code> → <code>2_entrega</code> → bucket</p></div>
+		</div>
+		<p class="body-l">Genera la entrega y la lleva al bucket: la copia la primera vez y después la fusiona con lo que hizo el dev.</p>
+		<div class="skill-io">
+			<div><span class="label"><span class="ms">input</span>Te pide</span>El proyecto, el mailing y el <strong>destino</strong>: todos los ambientes, uno o varios, o la rama del dev.</div>
+			<div><span class="label"><span class="ms">output</span>Genera</span><code>2_entrega/</code> y un commit local en cada rama, con la URL de imágenes de su ambiente.</div>
+		</div>
+		<ol>
+			<li>Te muestra <strong>el plan</strong> por ambiente: estados, imágenes y variables.</li>
+			<li>Cuando confirmas, escribe y hace commit. No sube nada.</li>
+			<li>Si hay conflictos, los resuelve y te muestra las decisiones dudosas.</li>
+		</ol>
+		<div class="say"><span class="ms">chat</span>Dile <q>entrega el mailing</q>, <q>solo a dev</q> o <q>a la rama SCDK-2047</q>.</div>
+	</div>
+</section>
+
+<section id="s-pr">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">extension</span>Skill 3</span>
+	</div>
+	<div class="skill">
+		<div class="skill-top">
+			<span class="icon-tile c-success"><span class="ms">rocket_launch</span></span>
+			<div><div class="skill-name">/crear-pr</div><p class="body-s">ramas → un PR por ambiente</p></div>
+		</div>
+		<p class="body-l">Abre en GitHub un pull request por ambiente, con el <strong>mismo título y comentario</strong> en todos.</p>
+		<div class="skill-io">
+			<div><span class="label"><span class="ms">input</span>Te pide</span>El proyecto y los ambientes. Te propone el título y el comentario para que los apruebes.</div>
+			<div><span class="label"><span class="ms">output</span>Genera</span>Los PR nuevos, o actualiza los que ya estén abiertos, y te devuelve los links.</div>
+		</div>
+		<ul>
+			<li><strong>Formato del título:</strong> <code>[Improvement] - texto</code>, también <code>[Fix]</code> o <code>[Feature]</code>, sin tildes ni signos. El skill lo valida antes de crear nada.</li>
+			<li>Sube las ramas solo con tu confirmación.</li>
+			<li><strong>Nunca hace merge:</strong> al integrar un PR se despliega su ambiente.</li>
+		</ul>
+		<div class="say"><span class="ms">chat</span>Dile <q>crea los PR</q> o <q>haz la PR solo para qa</q>.</div>
+	</div>
+</section>
+
+<section id="s-aux">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">construction</span>De apoyo</span>
+		<h2 class="headline">Skills auxiliares</h2>
+	</div>
+	<div class="grid g3">
+		<div class="card">
+			<span class="icon-tile c-neutral"><span class="ms">photo_size_select_large</span></span>
+			<span class="cmd">/optimizar-imagenes</span>
+			<p class="body-s">Agrega o reemplaza imágenes en el formato más liviano. Después vuelve a correr <code>/entregar-dev</code>.</p>
+		</div>
+		<div class="card">
+			<span class="icon-tile c-neutral"><span class="ms">spellcheck</span></span>
+			<span class="cmd">/auditar-figma</span>
+			<p class="body-s">Reporte para producto con los errores del <strong>diseño</strong>. Se corrigen en Figma.</p>
+		</div>
+		<div class="card">
+			<span class="icon-tile c-neutral"><span class="ms">code_blocks</span></span>
+			<span class="cmd">/auditar-html</span>
+			<p class="body-s">Revisa el <strong>HTML</strong>: fidelidad, compatibilidad con Outlook y Gmail, peso y links.</p>
+		</div>
+	</div>
+</section>
+
+<!-- ================= EJEMPLO ================= -->
+<section id="ejemplo">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">route</span>Paso a paso</span>
+		<h2 class="headline">Ejemplo: un mailing de alerts</h2>
+	</div>
+	<ol class="timeline">
+		<li><span class="dot c-violet"><span class="ms">design_services</span></span><div><div class="what">/maquetar-figma</div><p>Proyecto <code>alerts</code>, links de Figma y nombre <code>alert-newFees</code>. Resultado: la maqueta en inglés y español.</p></div></li>
+		<li><span class="dot c-tertiary"><span class="ms">send</span></span><div><div class="what">/entregar-dev · todos los ambientes</div><p>Revisas el plan, confirmas, y queda un commit en <code>alerts_development</code>, <code>alerts_qa</code> y <code>alerts_main</code>.</p></div></li>
+		<li><span class="dot c-success"><span class="ms">rocket_launch</span></span><div><div class="what">/crear-pr</div><p><code>[Improvement] - mailing alerts new fees</code> → tres PR. Al hacer merge, se despliega cada ambiente.</p></div></li>
+		<li><span class="dot c-neutral"><span class="ms">person</span></span><div><div class="what">El dev trabaja</div><p>Agrega variables y links reales directamente en el bucket.</p></div></li>
+		<li><span class="dot c-violet"><span class="ms">sync</span></span><div><div class="what">Figma cambia → /maquetar-figma</div><p>Se vuelve a maquetar con el título nuevo.</p></div></li>
+		<li><span class="dot c-tertiary"><span class="ms">call_merge</span></span><div><div class="what">/entregar-dev</div><p>Se fusiona: quedan las variables del dev y entra el título nuevo.</p></div></li>
+		<li><span class="dot c-success"><span class="ms">rocket_launch</span></span><div><div class="what">/crear-pr</div><p>Se abren los PR nuevos o se actualizan los que ya estaban abiertos.</p></div></li>
+	</ol>
+</section>
+
+<!-- ================= CARPETAS ================= -->
+<section id="carpetas">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">folder_open</span>Referencia</span>
+		<h2 class="headline">Carpetas y configuración</h2>
+		<p class="body-l">Cada módulo es un proyecto: una carpeta <code>mailings-&lt;nombre&gt;/</code>.</p>
+	</div>
+	<div class="tree block"><span class="d">mailings-alerts/</span>
+  proyecto.json            <span class="x">configuración del proyecto</span>
+  <span class="d">1_maqueta/en|es/</span>         <span class="x">la maqueta + observaciones</span>
+  <span class="d">2_entrega/en|es/</span>         <span class="x">la entrega (URLs de PRD)</span>
+  <span class="d">2_entrega/.base/</span>         <span class="x">lo último copiado a cada ambiente · automático</span>
+  <span class="d">2_entrega/.conflictos/</span>   <span class="x">conflictos pendientes · ignorado por git</span>
+  <span class="d">img/</span>                     <span class="x">imágenes .png / .jpg</span>
+  <span class="d">audit/</span>  <span class="d">trash/</span>
+<span class="d">ref/</span>                       <span class="x">maquetas de referencia</span>
+<span class="d">scripts/</span>                   <span class="x">rutas · bucket · pr · imagenes · optimizar · auditoria</span>
+ambientes.json             <span class="x">URLs de S3 y ramas por ambiente</span></div>
+
+	<div class="grid g2 block">
+		<div class="cfg">
+			<span class="title-m">proyecto.json</span>
+<pre>{
+  <span class="k">"nombre"</span>: "alerts",
+  <span class="k">"carpetaImagenes"</span>: "alerts/",
+  <span class="k">"carpetaBucket"</span>: "Fee",
+  <span class="k">"prefijoRama"</span>: "alerts",
+  <span class="k">"nombresBucket"</span>: {}
+}</pre>
+			<p class="body-s"><code>nombresBucket</code> se usa si en el bucket el mailing se llama distinto.</p>
+		</div>
+		<div class="cfg">
+			<span class="title-m">ambientes.json</span>
+<pre>{
+  <span class="k">"entrega"</span>: "prd",
+  <span class="k">"ambientes"</span>: { <span class="c">dev · qa · prd → URL S3</span> },
+  <span class="k">"bucket"</span>: {
+    <span class="k">"repo"</span>: "../repos/Intelica.Bucket",
+    <span class="k">"ramas"</span>: { <span class="c">dev → development …</span> }
+  }
+}</pre>
+			<p class="body-s">Es común a todos los proyectos.</p>
+		</div>
+	</div>
+
+	<div class="banner c-neutral block">
+		<span class="ms">checklist</span>
+		<p><strong>Requisitos:</strong> Node.js, Claude Code con el MCP de Figma, Microsoft Edge, el repo Intelica.Bucket clonado, git 2.38 o superior y <code>gh</code> con sesión iniciada.</p>
+	</div>
+</section>
+
+<!-- ================= COMANDOS ================= -->
+<section id="comandos">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">terminal</span>Terminal</span>
+		<h2 class="headline">Comandos</h2>
+		<p class="body-l">Los skills los corren por ti. Están aquí por si quieres usarlos a mano.</p>
+	</div>
+<pre><span class="c"># 1. entrega</span>
+npm run mail:entregar -- --proyecto alerts --nombre alert-newFees
+
+<span class="c"># 2. bucket: primero el plan, después ejecutar</span>
+npm run mail:bucket -- --proyecto alerts --nombre alert-newFees --dry-run
+npm run mail:bucket -- --proyecto alerts --nombre alert-newFees
+npm run mail:bucket -- --proyecto alerts --nombre alert-newFees --env dev
+npm run mail:bucket -- --proyecto alerts --nombre alert-newFees --rama SCDK-2047 --env dev
+
+<span class="c"># 3. pull requests</span>
+npm run mail:pr -- --proyecto alerts --dry-run
+npm run mail:pr -- --proyecto alerts --titulo "[Improvement] - mailing alerts" --cuerpo-archivo pr.md --push</pre>
+</section>
+
+<!-- ================= PROBLEMAS ================= -->
+<section id="problemas">
+	<div class="sec-head">
+		<span class="eyebrow label"><span class="ms">support</span>Si algo falla</span>
+		<h2 class="headline">Problemas comunes</h2>
+	</div>
+	<div class="faq">
+		<details><summary><span class="ms">fork_right</span><span>La rama del módulo tiene conflictos con el ambiente</span><span class="ms chev">expand_more</span></summary><div>La rama es vieja. Usa otra rama de trabajo con <code>--prefijo alerts-mailing</code>, o resuelve ese merge a mano.</div></details>
+		<details><summary><span class="ms">help_center</span><span>Aparece “sin base”</span><span class="ms chev">expand_more</span></summary><div>El mailing existía antes de este flujo. La primera vez Claude fusiona a mano y desde ahí la base queda guardada.</div></details>
+		<details><summary><span class="ms">warning</span><span>Hay un conflicto</span><span class="ms chev">expand_more</span></summary><div>Claude resuelve el archivo en <code>2_entrega/.conflictos/</code> y vuelve a correr con <code>--resueltos</code>. Te muestra lo que no tiene claro.</div></details>
+		<details><summary><span class="ms">compare</span><span>Una imagen está “distinta”</span><span class="ms chev">expand_more</span></summary><div>Alguien la actualizó en el bucket y se conserva esa. Si la tuya es la correcta, usa <code>--reemplazar-imagenes nombre.png</code> y copia la buena también a <code>img/</code>.</div></details>
+		<details><summary><span class="ms">badge</span><span>El mailing tiene otro nombre en el bucket</span><span class="ms chev">expand_more</span></summary><div>Agrégalo en <code>proyecto.json</code>, por ejemplo <code>"nombresBucket": { "security-reset-password": "reset-password" }</code>.</div></details>
+		<details><summary><span class="ms">title</span><span>El título del PR no es válido</span><span class="ms chev">expand_more</span></summary><div>Debe tener la forma <code>[Improvement] - texto</code> (o <code>[Fix]</code> / <code>[Feature]</code>), sin tildes, <code>ñ</code>, dos puntos, barras ni comas.</div></details>
+		<details><summary><span class="ms">image_not_supported</span><span>No se ven las imágenes en dev o qa</span><span class="ms chev">expand_more</span></summary><div>Las imágenes llegan a S3 cuando se hace merge del PR de ese ambiente. Hasta entonces, esas URLs no existen.</div></details>
+		<details><summary><span class="ms">folder_off</span><span>No se encuentra el repo del bucket</span><span class="ms chev">expand_more</span></summary><div>Clona Intelica.Bucket o ajusta <code>bucket.repo</code> en <code>ambientes.json</code>.</div></details>
+	</div>
+	<footer><span>New Mailings · Figma → Intelica.Bucket</span><span>Detalle técnico en <code>README.md</code> y en <code>.claude/skills/</code></span></footer>
+</section>
+
 </main>
+</div>
+</div>
 
 <script>
-// copiar comandos (sin las líneas de comentario)
-document.querySelectorAll('.cmd .copy').forEach((btn) => {
+(() => {
+	// Tema: claro por defecto (como custom-components); oscuro solo si se elige. Se recuerda en este navegador.
+	const root = document.documentElement;
+	const btn = document.getElementById('theme');
+	const order = ['light', 'dark'];
+	const icon = { light: 'dark_mode', dark: 'light_mode' };
+	let mode = 'light';
+	try { mode = localStorage.getItem('mailings-theme-v2') === 'dark' ? 'dark' : 'light'; } catch (e) {}
+	const apply = () => {
+		root.setAttribute('data-theme', mode);
+		btn.firstElementChild.textContent = icon[mode];
+	};
+	apply();
 	btn.addEventListener('click', () => {
-		const pre = btn.parentElement.querySelector('pre');
-		const text = [...pre.childNodes].filter((n) => !(n.nodeType === 1 && n.classList.contains('c'))).map((n) => n.textContent).join('').replace(/\n{2,}/g, '\n').trim();
-		const done = (label) => { btn.textContent = label; setTimeout(() => { btn.textContent = 'Copiar'; }, 1600); };
-		const select = () => { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Seleccionado'); };
-		try { navigator.clipboard.writeText(text).then(() => done('Copiado'), select); } catch (e) { select(); }
+		mode = order[(order.indexOf(mode) + 1) % order.length];
+		try { localStorage.setItem('mailings-theme-v2', mode); } catch (e) {}
+		apply();
 	});
-});
 
-// menú: resalta la sección visible
-const links = [...document.querySelectorAll('.toc a')];
-const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
-const where = document.getElementById('where');
-let current = null;
-function spy() {
-	const line = innerHeight * 0.3;
-	let hit = targets[0];
-	for (const t of targets) if (t.getBoundingClientRect().top <= line) hit = t;
-	// las tarjetas de skills ganan a su sección contenedora
-	if (hit === current) return;
-	current = hit;
-	links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + hit.id));
-	const on = links.find((a) => a.classList.contains('on'));
-	if (on) {
-		where.textContent = [...on.childNodes].filter((n) => !(n.nodeType === 1 && n.classList.contains('n'))).map((n) => n.textContent).join('').trim();
-		on.scrollIntoView({ block: 'nearest' });
-	}
-}
-targets.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
-addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true });
-addEventListener('resize', spy);
-spy();
+	// Cajón modal (medium y compact)
+	const open = document.getElementById('open-nav');
+	const set = (v) => { document.body.classList.toggle('nav-open', v); open.setAttribute('aria-expanded', String(v)); };
+	open.addEventListener('click', () => set(true));
+	document.getElementById('close-nav').addEventListener('click', () => set(false));
+	document.getElementById('scrim').addEventListener('click', () => set(false));
+	document.querySelectorAll('.nav-item').forEach((a) => a.addEventListener('click', () => set(false)));
 
-// menú en móvil
-const body = document.body;
-document.getElementById('open-menu').addEventListener('click', () => body.classList.add('menu'));
-document.getElementById('scrim').addEventListener('click', () => body.classList.remove('menu'));
-links.forEach((a) => a.addEventListener('click', () => body.classList.remove('menu')));
-
-// aparición suave
-const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-// tema claro / oscuro (se recuerda en este navegador)
-const root = document.documentElement;
-try { const t = localStorage.getItem('readme-theme'); if (t) root.dataset.theme = t; } catch (e) {}
-document.getElementById('theme').addEventListener('click', () => {
-	const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-	root.dataset.theme = dark ? 'light' : 'dark';
-	try { localStorage.setItem('readme-theme', root.dataset.theme); } catch (e) {}
-});
+	// Sección visible: ítem del cajón, ítem del riel y breadcrumb
+	const links = [...document.querySelectorAll('.nav-item')];
+	const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+	const crumbGroup = document.getElementById('crumb-group');
+	const crumbLeaf = document.getElementById('crumb-leaf');
+	const obs = new IntersectionObserver((entries) => {
+		entries.forEach((e) => {
+			if (!e.isIntersecting) return;
+			const link = byId.get(e.target.id);
+			if (!link) return;
+			links.forEach((a) => a.classList.toggle('on', a === link));
+			crumbGroup.textContent = link.dataset.group;
+			crumbLeaf.textContent = [...link.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join('').trim();
+		});
+	}, { rootMargin: '-30% 0px -65% 0px' });
+	document.querySelectorAll('main section[id]').forEach((s) => obs.observe(s));
+})();
 </script>
 </body>
 </html>

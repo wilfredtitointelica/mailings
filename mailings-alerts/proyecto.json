@@ -1,4 +1,7 @@
 {
 	"nombre": "alerts",
-	"carpetaImagenes": "alerts/"
+	"carpetaImagenes": "alerts/",
+	"carpetaBucket": "Fee",
+	"prefijoRama": "alerts",
+	"nombresBucket": {}
 }

@@ -14,8 +14,8 @@ description: |
 
 # Optimizar imágenes a `.png` / `.jpg`
 
-Flujo principal: `maquetar-figma` (ya exporta optimizado a `.png`/`.jpg`) → `entregar-dev` → el
-dev devuelve a `3_integrado/<idioma>/` → `publicar-ambientes`. Este skill es **auxiliar**.
+Flujo principal: `maquetar-figma` (ya exporta optimizado a `.png`/`.jpg`) → `entregar-dev`
+(`2_entrega/` + repo Intelica.Bucket por ambiente). Este skill es **auxiliar**.
 
 Herramienta: [scripts/optimizar.mjs](../../../scripts/optimizar.mjs) con la librería npm
 **[sharp](https://www.npmjs.com/package/sharp)** (devDependency). Si falla al importar `sharp`,
@@ -88,11 +88,10 @@ con su `width`/`height` a 1x (la mitad del tamaño exportado a 2x). El 2x debe t
 alto pares; si no, redimensionarlo al par más cercano antes de optimizar (si no, a 1x queda con
 decimales, ej. 187×124,5).
 
-Si el mailing ya fue entregado o integrado (`2_entrega/<idioma>/` o `3_integrado/<idioma>/`),
-avisar y ofrecer cambiar ahí también el nombre o la extensión de esa imagen (solo el `src`, sin
-tocar variables ni contenido). Si solo se reemplazó el contenido con el mismo nombre y extensión,
-recordar **volver a subir la imagen** a los buckets donde ya estaba, en `img/<carpetaImagenes>`
-del `proyecto.json` (ej. `img/alerts/`); si cambió la extensión, subir la nueva.
+Si el mailing ya fue entregado (`2_entrega/<idioma>/`), recordar volver a correr **`/entregar-dev`**:
+regenera `2_entrega/` y lleva la imagen al bucket (`Public/img/<carpetaImagenes>`) en cada
+ambiente. Como la imagen local cambió desde la última sincronización, el script la reemplaza;
+si también cambió en el bucket, la marca como DISTINTA y pregunta.
 
 ## 3. Resumen
 

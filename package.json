@@ -3,9 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "mail:entregar": "node scripts/rutas.mjs --modo entrega",
-    "mail:publicar": "node scripts/rutas.mjs --modo publicar",
-    "img:optimizar": "node scripts/optimizar.mjs"
+    "mail:entregar": "node scripts/rutas.mjs",
+    "img:optimizar": "node scripts/optimizar.mjs",
+    "mail:bucket": "node scripts/bucket.mjs",
+    "mail:pr": "node scripts/pr.mjs"
   },
   "devDependencies": {
     "sharp": "^0.35.5",

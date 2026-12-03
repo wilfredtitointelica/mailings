@@ -22,3 +22,18 @@ export function resolverProyecto(nombre, fail) {
 	}
 	return { dir, carpeta, config: { ...config, carpetaImagenes } };
 }
+
+// Campos que necesita la sincronización con Intelica.Bucket (scripts/bucket.mjs):
+//   carpetaBucket: carpeta raíz del módulo en el bucket ("Fee", "Security") → <carpetaBucket>/template/email/<idioma>/
+//   prefijoRama:   prefijo de las ramas de trabajo ("security" → security_development, security_qa, security_main)
+//   nombresBucket: opcional, { "<nombre en el repo>": "<archivo en el bucket sin .html>" } si el nombre difiere
+export function validarBucket(carpeta, config, fail) {
+	const faltan = ['carpetaImagenes', 'carpetaBucket', 'prefijoRama'].filter((k) => !config[k]);
+	if (faltan.length) {
+		fail(`${carpeta}/proyecto.json: faltan ${faltan.map((k) => `"${k}"`).join(', ')}. Ejemplo:\n` +
+			'  { "nombre": "security", "carpetaImagenes": "security/", "carpetaBucket": "Security", "prefijoRama": "security" }');
+	}
+	if (/[\\/]/.test(config.carpetaBucket)) fail(`${carpeta}/proyecto.json: "carpetaBucket" es una carpeta raíz del bucket (ej. "Fee"), sin "/".`);
+	if (!/^[\w-]+$/.test(config.prefijoRama)) fail(`${carpeta}/proyecto.json: "prefijoRama" inválido: "${config.prefijoRama}".`);
+	return { ...config, nombresBucket: config.nombresBucket ?? {} };
+}

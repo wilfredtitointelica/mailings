@@ -20,8 +20,10 @@ description: |
 # Maquetar mailing desde Figma
 
 Flujo, dentro de la carpeta del proyecto `mailings-<nombre>/`:
-**maquetar-figma** (este) → `entregar-dev` (al dev, URLs de PRD) → el dev devuelve con variables
-a `3_integrado/<idioma>/` → `publicar-ambientes` (`4_bucket/dev|qa|prd/<idioma>/`).
+**maquetar-figma** (este) → `entregar-dev` (genera `2_entrega/` con URLs de PRD y lo lleva al repo
+Intelica.Bucket en las ramas de cada ambiente). Después de la 1ª entrega el dev trabaja en el bucket
+(variables, links) y eso pasa a ser la verdad: si Figma cambia, se vuelve a maquetar aquí y
+`entregar-dev` aplica solo los cambios de diseño sobre lo del dev.
 Este skill entrega **dos maquetas, una por idioma** (`1_maqueta/en/` y `1_maqueta/es/`), con
 imágenes `.png`/`.jpg` optimizadas en `img/` y rutas relativas `../../img/`, y junto a cada
 una un **`.txt` de observaciones** (erratas, fuentes, pendientes) con el mismo nombre.
@@ -69,11 +71,9 @@ idiomas; lo que cambia es la carpeta.
 | Carpeta | Contenido |
 |---|---|
 | `ref/` (raíz) | Maquetas de referencia (solo lectura) ← **este skill las revisa** |
-| `proyecto.json` | `{ "nombre": "alerts", "carpetaImagenes": "alerts/" }`: subcarpeta de `img/` en el bucket |
+| `proyecto.json` | `{ "nombre": "alerts", "carpetaImagenes": "alerts/", "carpetaBucket": "Fee", "prefijoRama": "alerts" }`: subcarpeta de `Public/img/` en el bucket, carpeta raíz del módulo en el bucket y prefijo de sus ramas |
 | `1_maqueta/en/`, `1_maqueta/es/` | `<nombre>-local.html` (rutas relativas `../../img/`) + `<nombre>-local.txt` (observaciones) ← **este skill genera aquí** |
-| `2_entrega/en/`, `2_entrega/es/` | `<nombre>.html` con URLs de PRD, para el dev (lo genera `entregar-dev`) |
-| `3_integrado/en/`, `3_integrado/es/` | `<nombre>.html` devuelto por el dev, con variables |
-| `4_bucket/<env>/en/`, `4_bucket/<env>/es/` | `<nombre>.html` con la URL de cada ambiente `dev`, `qa`, `prd` (lo genera `publicar-ambientes`) |
+| `2_entrega/en/`, `2_entrega/es/` | `<nombre>.html` con URLs de PRD, para el dev (lo genera `entregar-dev`, que además lo lleva al bucket; `2_entrega/.base/` es suyo) |
 | `img/` | **Solo `.png`/`.jpg` optimizados**, compartidas por ambos idiomas ← **este skill las genera aquí** |
 | `trash/` | Papelera del proyecto |
 | `audit/` | Páginas de auditoría (`/auditar-figma`, `/auditar-html`) y documentos para producto |
@@ -86,11 +86,14 @@ Hacerlas juntas antes de empezar:
    `mailings-<nombre>/`. Mostrar los proyectos que ya existen (`mailings-*/`) para elegir uno.
    - **Si existe**, se trabaja ahí mismo.
    - **Si no existe**, crearlo con `proyecto.json` y las carpetas `1_maqueta/en|es`,
-     `2_entrega/en|es`, `3_integrado/en|es`, `4_bucket/dev|qa|prd/en|es`, `img/`, `trash/` y
-     `audit/`, cada una con un `.gitkeep`.
+     `2_entrega/en|es`, `img/`, `trash/` y `audit/`, cada una con un `.gitkeep`.
+   - Preguntar también, para `proyecto.json`, la **carpeta del módulo en el bucket**
+     (`carpetaBucket`: `Fee`, `Security`…; la que contiene `template/email/`) y el **prefijo de
+     las ramas** (`prefijoRama`, ej. `alerts` → `alerts_development`). Mostrar las carpetas raíz del
+     repo del bucket (`bucket.repo` de `ambientes.json`) para elegir.
 2. **[Obligatorio] Carpeta destino de imágenes en el bucket** (ej. `alerts/`): la subcarpeta de
    `img/` donde se copiarán las imágenes en el repo del bucket. Con ella se arma la URL
-   absoluta de `entregar-dev` y `publicar-ambientes`:
+   absoluta de `entregar-dev` para cada ambiente:
    `ambientes.json` (`…/img/`) + `alerts/` + `e-logo.png`.
    - Si `proyecto.json` ya la tiene, mostrarla y solo pedir confirmación.
    - Si no, preguntarla y guardarla en `proyecto.json` (`"carpetaImagenes"`). Debe ser relativa
@@ -108,6 +111,10 @@ Hacerlas juntas antes de empezar:
 4. **Nombre del mailing** con guiones entre partes y camelCase dentro de cada parte (ej. `alert-newFees`, `alerts-optOut-freeTrial`), el mismo para ambos idiomas →
    salida `1_maqueta/en/<nombre>-local.html` y `1_maqueta/es/<nombre>-local.html`. Si alguno
    ya existe, confirmar antes de sobrescribir.
+   - **2º ciclo (Figma actualizado)**: se maqueta de nuevo completo desde Figma, sobrescribiendo
+     `1_maqueta/` (con confirmación). No copiar aquí variables ni cambios del dev: eso lo conserva
+     `/entregar-dev` al fusionar con el bucket. Mantener la misma estructura de filas y comentarios
+     que la maqueta anterior cuando el diseño no cambió, para que el merge sea limpio.
 5. **[Opcional] Color de fondo del mailing** (ej. `#e9e9e9`): el que se ve alrededor del
    contenedor de 600px. Se aplica al `<body>` y al `table wrapper`. Si no lo indica, usar el de
    las referencias (`#ffffff`) y decirlo en el resumen.
@@ -339,4 +346,4 @@ el diseño en español (textos, imágenes con sufijo `-es`, medidas de secciones
    - Tabla de imágenes (archivo con su extensión `.png`/`.jpg`, idioma — `ambos`, `en` o `es` —,
      tamaño 1x, formato y calidad elegidos, peso).
    - Siguiente paso: **`/entregar-dev`** para generar `<proyecto>/2_entrega/en|es/<nombre>.html`
-     (URLs de PRD con la carpeta de imágenes) y enviarlo al dev.
+     (URLs de PRD) y llevarlo al bucket en dev, qa y prd (respetando lo del dev si ya existía).

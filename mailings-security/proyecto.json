@@ -1,4 +1,7 @@
 {
 	"nombre": "security",
-	"carpetaImagenes": "security/"
+	"carpetaImagenes": "security/",
+	"carpetaBucket": "Security",
+	"prefijoRama": "security",
+	"nombresBucket": {}
 }

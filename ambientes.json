@@ -8,5 +8,15 @@
 		"dev": "https://itl-0003-portal-dev-s3-pub-templates-03.s3.eu-south-2.amazonaws.com/img/",
 		"qa": "https://itl-0003-portal-qa-s3-pub-templates-02.s3.eu-south-2.amazonaws.com/img/",
 		"prd": "https://itl-0003-portal-prd-s3-pub-templates-02.s3.eu-south-2.amazonaws.com/img/"
+	},
+	"bucket": {
+		"repo": "../repos/Intelica.Bucket",
+		"remoto": "origin",
+		"carpetaImagenes": "Public/img/",
+		"ramas": {
+			"dev": "development",
+			"qa": "qa",
+			"prd": "main"
+		}
 	}
 }

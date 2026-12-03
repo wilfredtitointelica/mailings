@@ -1,7 +1,7 @@
 // Revisión estática del HTML de un mailing (base de /auditar-html).
 // Uso:
 //   node scripts/auditoria/revisar-html.cjs --proyecto <nombre> --mailing <nombre> [--etapa 1_maqueta] [--red]
-// --etapa: 1_maqueta (por defecto), 2_entrega, 3_integrado, 4_bucket/dev|qa|prd
+// --etapa: 1_maqueta (por defecto) o 2_entrega
 // --red:   además comprueba con HEAD que cada imagen con URL absoluta responda 200
 // Imprime un JSON { proyecto, etapa, mailing, hallazgos: { en: [...], es: [...] }, comunes: [...] }.
 // Cada hallazgo: { prioridad, donde, linea, actual, revisar, objetivo? } con prioridades de --tipo html:
@@ -12,7 +12,7 @@ const path = require('path');
 
 const REPO = path.resolve(__dirname, '../..');
 const IDIOMAS = ['en', 'es'];
-const ETAPAS = ['1_maqueta', '2_entrega', '3_integrado', '4_bucket/dev', '4_bucket/qa', '4_bucket/prd'];
+const ETAPAS = ['1_maqueta', '2_entrega'];
 const LIMITE_GMAIL = 102 * 1024;
 
 const arg = (k) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : null; };
@@ -33,7 +33,6 @@ const archivo = (l, et = etapa) => path.join(ROOT, et, l, et === '1_maqueta' ? `
 // URL base de imágenes esperada en la etapa (null = relativas ../../img/ o sin regla fija)
 const baseEsperada = () => {
 	if (etapa === '2_entrega') return ambientes.ambientes[ambientes.entrega] + (proyecto.carpetaImagenes || '');
-	if (etapa.startsWith('4_bucket/')) return ambientes.ambientes[etapa.split('/')[1]] + (proyecto.carpetaImagenes || '');
 	return null;
 };
 
@@ -143,9 +142,8 @@ function revisar(l) {
 	}
 	if (pendientes.length) {
 		const lista = [...new Set(pendientes.map((p) => p.texto || '(imagen)'))].join(', ');
-		const fuerte = etapa === '3_integrado' || etapa.startsWith('4_bucket/');
-		add(fuerte ? 'error' : 'mejora', 'Links pendientes', pendientes[0].idx, `${pendientes.length} link(s) con href="#": ${lista}`,
-			fuerte ? 'En esta etapa ya no deberían quedar links sin URL.' : 'Pendientes para el dev (esperado en esta etapa).', pendientes[0].texto || undefined);
+		add('mejora', 'Links pendientes', pendientes[0].idx, `${pendientes.length} link(s) con href="#": ${lista}`,
+			'Pendientes para el dev (esperado en esta etapa).', pendientes[0].texto || undefined);
 	}
 
 	return { l, f, html, H, imgs };
@@ -193,14 +191,6 @@ function revisar(l) {
 			const soloA = va.filter((v) => !vb.includes(v)), soloB = vb.filter((v) => !va.includes(v));
 			comunes.push({ prioridad: 'error', donde: 'Variables EN / ES', actual: `Solo EN: ${[...new Set(soloA)].join(', ') || '—'} · Solo ES: ${[...new Set(soloB)].join(', ') || '—'}`, revisar: 'Las variables no coinciden entre idiomas (revisar nombres o cantidad).' });
 		}
-	}
-
-	// 4_bucket: igual a 3_integrado salvo las URLs de imágenes
-	if (etapa.startsWith('4_bucket/')) for (const r of res) {
-		const fi = archivo(r.l, '3_integrado');
-		if (!fs.existsSync(fi)) continue;
-		const norm = (h) => h.replace(/src="[^"]*\/([^/"]+)"/g, 'src="$1"');
-		if (norm(fs.readFileSync(fi, 'utf8')) !== norm(r.html)) comunes.push({ prioridad: 'error', donde: `Bucket ${r.l.toUpperCase()}`, actual: path.relative(ROOT, r.f), revisar: 'Difiere de 3_integrado en algo más que las URLs de imágenes: volver a publicar con /publicar-ambientes.' });
 	}
 
 	const out = { proyecto: carpeta, etapa, mailing, pesoKB: {}, hallazgos: {}, comunes };

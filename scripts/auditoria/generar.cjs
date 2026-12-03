@@ -10,7 +10,7 @@
 //       → <proyecto>/audit/auditoria-<tipo>-AAAA-MM-DD.html (solo el HTML, con los datos embebidos); nunca sobrescribe: agrega -2, -3…
 //       → --validar solo revisa el JSON y los objetivos, sin escribir nada
 //
-// --etapa (solo html): 1_maqueta (por defecto), 2_entrega, 3_integrado, 4_bucket/dev, 4_bucket/qa, 4_bucket/prd.
+// --etapa (solo html): 1_maqueta (por defecto) o 2_entrega. Lo que está en Intelica.Bucket se revisa con scripts/bucket.mjs.
 // Figma siempre se audita sobre 1_maqueta (la maqueta copia Figma tal cual).
 // Embebe los HTML de la etapa y, en 1_maqueta, las imágenes de <proyecto>/img/ (las otras etapas usan URL absolutas).
 const fs = require('fs');
@@ -19,7 +19,7 @@ const path = require('path');
 const REPO = path.resolve(__dirname, '../..');
 const PLANTILLA = path.join(__dirname, 'plantilla.html');
 const IDIOMAS = ['en', 'es'];
-const ETAPAS = ['1_maqueta', '2_entrega', '3_integrado', '4_bucket/dev', '4_bucket/qa', '4_bucket/prd'];
+const ETAPAS = ['1_maqueta', '2_entrega'];
 
 // prioridades de cada tipo: etiqueta y color (la plantilla las pinta en este orden)
 const TIPOS = {
