@@ -1,0 +1,3 @@
+# Página de documentación: depende de los espacios exactos (árboles, texto pegado a <code>).
+# Prettier con htmlWhitespaceSensitivity "ignore" la desarma al guardar.
+README.html

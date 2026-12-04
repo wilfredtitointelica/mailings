@@ -183,6 +183,73 @@ section { padding: 120px 0 0; scroll-margin-top: calc(var(--topbar-h) + 24px); }
 .lane .arrow { color: var(--outline); text-align: center; }
 .lane .node.s3 { background: transparent; border: 1px dashed var(--outline-variant); }
 
+/* pestañas (M3 primary tabs) */
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--outline-variant); margin-bottom: 40px; overflow-x: auto; scrollbar-width: none; }
+.tab { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; border: 0; border-radius: 12px 12px 0 0; background: transparent; color: var(--on-surface-variant); font: 600 .95rem var(--font); white-space: nowrap; cursor: pointer; transition: background .2s, color .2s; }
+.tab .ms { font-size: 20px; }
+.tab:hover { background: var(--state-hover); color: var(--on-surface); }
+.tab[aria-selected="true"] { color: var(--on-surface); }
+.tab[aria-selected="true"] .ms { color: var(--accent); font-variation-settings: "FILL" 1, "wght" 400, "opsz" 24; }
+.tab[aria-selected="true"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+[role="tabpanel"][hidden] { display: none; }
+.tab-intro { margin-bottom: 36px; }
+
+/* mapa de carpetas (Figma → generate-mailing → Intelica.Bucket) */
+.map { display: grid; grid-template-columns: 170px 140px minmax(0, 1fr) 150px minmax(0, 1fr); grid-template-rows: auto auto auto auto; column-gap: 0; row-gap: 18px; align-items: center; background: var(--surface-low); border-radius: 28px; padding: 40px 36px; }
+.map .zone { grid-row: 1 / 5; align-self: stretch; border: 1.5px dashed var(--outline); border-radius: 22px; margin: -14px 0; pointer-events: none; }
+.map .z-repo { grid-column: 3; }
+.map .z-bucket { grid-column: 5; }
+.map .m-head { grid-row: 1; align-self: end; padding: 0 22px; display: grid; gap: 2px; }
+.map .m-head b { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
+.map .m-head small { color: var(--on-surface-variant); font: 500 .82rem var(--mono); }
+.map .h-figma { grid-column: 1; padding: 0; }
+.map .h-repo { grid-column: 3; }
+.map .h-bucket { grid-column: 5; }
+.m-box { background: var(--surface-lowest); border: 1px solid var(--outline-variant); border-radius: 18px; padding: 18px 20px; margin: 0 18px; min-width: 0; display: grid; gap: 10px; }
+.m-box .t { display: flex; align-items: center; gap: 8px; font: 500 .85rem var(--mono); color: var(--on-surface); overflow-wrap: anywhere; }
+.m-box .t .ms { font-size: 18px; color: var(--on-surface-variant); }
+.m-box .langs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.m-box .lang { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: start; border: 1px solid var(--outline-variant); border-radius: 12px; padding: 10px 14px; font: .76rem/1.8 var(--mono); color: var(--on-surface-variant); min-width: 0; }
+.m-box .lang > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-box .lang b { font: 600 .72rem/2 var(--font); letter-spacing: .08em; color: var(--on-surface); }
+.m-box .lang .more { letter-spacing: .2em; }
+.m-box .envs { display: grid; gap: 8px; }
+.m-box .env-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 10px; font: .76rem var(--mono); }
+.m-box .env-row > span:last-child { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.m-box .env-row .tag { height: 24px; padding: 0 8px; font-size: .72rem; }
+.m-box .env-row .ms { font-size: 16px; color: var(--outline); }
+.m-box .foot { font-size: .8rem; color: var(--on-surface-variant); }
+.m-box .foot code { font-size: .74rem; }
+.m-figma { grid-column: 1; grid-row: 2; margin: 0; padding: 0; overflow: hidden; background: var(--surface-lowest); }
+.m-figma .screen { margin: 14px; border-radius: 12px; background: var(--violet-container); height: 70px; display: grid; place-items: center; color: var(--on-violet-container); }
+.m-figma .screen .ms { font-size: 30px; }
+.m-figma .lines { display: grid; gap: 7px; justify-items: center; padding: 4px 14px 18px; }
+.m-figma .lines i { display: block; height: 6px; border-radius: 3px; background: var(--outline-variant); width: 80%; }
+.m-figma .lines i:nth-child(3) { width: 40%; }
+.m-figma .lines i:nth-child(4) { width: 70%; margin-top: 6px; background: var(--outline); }
+.m-figma .cap { border-top: 1px solid var(--outline-variant); padding: 10px 14px; font: .74rem var(--mono); color: var(--on-surface-variant); text-align: center; }
+.note { background: #ffe08a; color: #3d2e00; border-radius: 6px; padding: 14px 16px; font-size: .86rem; line-height: 1.5; box-shadow: 0 2px 6px rgb(10 23 51 / .12); position: relative; }
+.note small { display: block; text-align: right; font-size: .7rem; opacity: .7; margin-top: 6px; }
+[data-theme="dark"] .note { background: #c9a227; color: #1f1700; }
+.m-arrow { display: grid; justify-items: center; gap: 8px; padding: 0 6px; min-width: 0; }
+.m-arrow .lbl { font: 600 .76rem var(--mono); padding: 5px 10px; border-radius: 8px; white-space: nowrap; }
+.m-arrow .line { width: 100%; height: 2px; background: var(--on-surface-variant); position: relative; }
+.m-arrow .line::after { content: ""; position: absolute; right: -2px; top: -5px; border: 6px solid transparent; border-left: 9px solid var(--on-surface-variant); border-right: 0; }
+.m-arrow small { font-size: .74rem; color: var(--on-surface-variant); text-align: center; line-height: 1.35; }
+.a1 { grid-column: 2; grid-row: 2; }
+.a2 { grid-column: 4; grid-row: 3; }
+.a3 { grid-column: 4; grid-row: 4; }
+.r-maq { grid-column: 3; grid-row: 2; }
+.r-ent { grid-column: 3; grid-row: 3; }
+.r-img { grid-column: 3; grid-row: 4; }
+.b-ramas { grid-column: 5; grid-row: 2; }
+.b-mail { grid-column: 5; grid-row: 3; }
+.b-img { grid-column: 5; grid-row: 4; }
+.map-legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 24px; color: var(--on-surface-variant); font-size: .9rem; }
+.map-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.map-legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
 /* merge */
 .merge { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr); align-items: center; gap: 8px; background: var(--surface-low); border-radius: 28px; padding: 44px 40px; }
 .merge .inputs, .merge .outs { display: grid; gap: 14px; }
@@ -253,7 +320,7 @@ section { padding: 120px 0 0; scroll-margin-top: calc(var(--topbar-h) + 24px); }
 pre { background: var(--code-bg); color: var(--code-fg); border-radius: 24px; padding: 32px 36px; overflow-x: auto; font-size: .86rem; line-height: 1.95; margin: 0; }
 pre .c { color: var(--code-dim); }
 pre .k { color: var(--code-key); }
-.tree { background: var(--surface-low); border-radius: 28px; padding: 36px 40px; font: .88rem/2.1 var(--mono); overflow-x: auto; white-space: pre; }
+.tree { background: var(--surface-low); color: var(--on-surface); border-radius: 28px; padding: 36px 40px; font: .88rem/2.1 var(--mono); overflow-x: auto; white-space: pre; }
 .tree .d { color: var(--primary); font-weight: 500; }
 .tree .x { color: var(--on-surface-variant); opacity: .85; }
 .cfg { display: grid; gap: 16px; align-content: start; min-width: 0; }
@@ -280,6 +347,18 @@ footer { margin-top: 120px; padding-top: 32px; border-top: 1px solid var(--outli
 	body.nav-open .scrim { display: block; position: fixed; inset: 0; z-index: 65; background: var(--scrim); }
 	.menu-btn, .drawer-close { display: grid; }
 	.pane-top { padding: 0 20px 0 10px; }
+}
+/* mapa en una columna */
+@media (max-width: 1100px) {
+	.map { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 28px 20px; }
+	.map .zone { display: none; }
+	.map .m-head { padding: 12px 0 0; }
+	.m-box { margin: 0; }
+	.m-figma { max-width: 260px; }
+	.m-arrow { grid-template-columns: auto auto; justify-content: start; align-items: center; padding: 4px 0 4px 24px; }
+	.m-arrow .line { width: 2px; height: 28px; grid-row: 1 / 3; }
+	.m-arrow .line::after { right: -5px; top: auto; bottom: -2px; border: 6px solid transparent; border-top: 9px solid var(--on-surface-variant); border-bottom: 0; }
+	.m-arrow small { text-align: left; }
 }
 /* compact: sin riel, panel a todo el ancho */
 @media (max-width: 839px) {
@@ -431,6 +510,12 @@ footer { margin-top: 120px; padding-top: 32px; border-top: 1px solid var(--outli
 		<p class="body-l">Hay dos repos. En <strong>este repo</strong> se maqueta. En <strong>Intelica.Bucket</strong> vive la versión real que usa el sistema, y allí trabaja el dev.</p>
 	</div>
 
+	<div class="tabs" role="tablist" aria-label="Vistas del flujo">
+		<button class="tab" type="button" role="tab" id="tab-proceso" aria-controls="panel-proceso" aria-selected="true"><span class="ms">conversion_path</span>Proceso</button>
+		<button class="tab" type="button" role="tab" id="tab-mapa" aria-controls="panel-mapa" aria-selected="false" tabindex="-1"><span class="ms">account_tree</span>Mapa de carpetas</button>
+	</div>
+
+	<div role="tabpanel" id="panel-proceso" aria-labelledby="tab-proceso">
 	<div class="flow block">
 		<div class="stage">
 			<span class="icon-tile c-violet"><span class="ms">palette</span></span>
@@ -489,6 +574,77 @@ footer { margin-top: 120px; padding-top: 32px; border-top: 1px solid var(--outli
 	<div class="banner c-primary block">
 		<span class="ms">info</span>
 		<p>Dentro de cada rama, el mailing va en <code>&lt;Fee|Security&gt;/template/email/en|es/</code> y las imágenes en <code>Public/img/&lt;módulo&gt;/</code>. Desde la primera entrega, <strong>la versión del bucket es la verdad</strong>.</p>
+	</div>
+	</div>
+
+	<div role="tabpanel" id="panel-mapa" aria-labelledby="tab-mapa" hidden>
+		<p class="body-l tab-intro">Qué carpeta alimenta a cuál, y con qué skill. Es el mismo esquema de siempre (Figma → Maqueta → Desarrollo), actualizado: el bucket se trabaja por <strong>ramas de ambiente</strong> y desde la segunda vez se <strong>fusiona</strong> con lo del dev.</p>
+
+		<div class="map">
+			<div class="zone z-repo" aria-hidden="true"></div>
+			<div class="zone z-bucket" aria-hidden="true"></div>
+
+			<div class="m-head h-figma"><b>Figma</b><small>[EN/ES] module-name</small></div>
+			<div class="m-box m-figma">
+				<div class="screen"><span class="ms">mail</span></div>
+				<div class="lines"><i></i><i></i><i></i><i></i></div>
+				<div class="cap">un frame por idioma</div>
+			</div>
+			<div class="m-arrow a1"><span class="lbl c-violet">/maquetar-figma</span><span class="line"></span></div>
+
+			<div class="m-head h-repo"><b>Maqueta</b><small>repo generate-mailing</small></div>
+			<div class="m-box r-maq">
+				<span class="t"><span class="ms">folder</span>1_maqueta/</span>
+				<div class="langs">
+					<div class="lang"><b>EN</b><span>module-name-local.html<br>module-name-local.html<br><span class="more">⋮</span></span></div>
+					<div class="lang"><b>ES</b><span>module-name-local.html<br>module-name-local.html<br><span class="more">⋮</span></span></div>
+				</div>
+				<span class="foot">+ un <code>.txt</code> de observaciones por mailing</span>
+			</div>
+			<div class="m-box r-ent">
+				<span class="t"><span class="ms">folder</span>2_entrega/</span>
+				<div class="note">Misma maqueta, con las imágenes apuntando al S3 de PRD.<small>referencia para el dev</small></div>
+				<span class="foot"><code>.base/</code> guarda lo último copiado a cada ambiente (para el merge)</span>
+			</div>
+			<div class="m-box r-img">
+				<span class="t"><span class="ms">folder</span>img/</span>
+				<div class="note">Imágenes generadas (.png / .jpg optimizados)</div>
+			</div>
+
+			<div class="m-arrow a2"><span class="lbl c-tertiary">/entregar-dev</span><span class="line"></span><small>1ª vez copia ·<br>después fusiona</small></div>
+			<div class="m-arrow a3"><span class="lbl c-tertiary">/entregar-dev</span><span class="line"></span><small>si cambió en el bucket,<br>se conserva</small></div>
+
+			<div class="m-head h-bucket"><b>Desarrollo</b><small>repo Intelica.Bucket</small></div>
+			<div class="m-box b-ramas">
+				<span class="t"><span class="ms">account_tree</span>Una rama por ambiente</span>
+				<div class="envs">
+					<div class="env-row"><span class="tag c-success">dev</span><span>&lt;mod&gt;_development<span class="ms">arrow_forward</span>development</span></div>
+					<div class="env-row"><span class="tag c-warning">qa</span><span>&lt;mod&gt;_qa<span class="ms">arrow_forward</span>qa</span></div>
+					<div class="env-row"><span class="tag c-tertiary">prd</span><span>&lt;mod&gt;_main<span class="ms">arrow_forward</span>main</span></div>
+				</div>
+				<span class="foot"><span class="pill c-success" style="height:26px;font-size:.74rem;padding:0 10px">/crear-pr</span> abre los PR; el merge despliega a S3</span>
+			</div>
+			<div class="m-box b-mail">
+				<span class="t"><span class="ms">folder</span>&lt;Fee|Security&gt;/template/email/</span>
+				<div class="langs">
+					<div class="lang"><b>EN</b><span>module-name.html<br>module-name.html<br><span class="more">⋮</span></span></div>
+					<div class="lang"><b>ES</b><span>module-name.html<br>module-name.html<br><span class="more">⋮</span></span></div>
+				</div>
+				<span class="foot">Con la URL de imágenes de su ambiente · aquí el dev agrega variables</span>
+			</div>
+			<div class="m-box b-img">
+				<span class="t"><span class="ms">folder</span>Public/img/&lt;módulo&gt;/</span>
+				<div class="note">Imágenes</div>
+			</div>
+		</div>
+
+		<div class="map-legend">
+			<span><i style="border:1.5px dashed var(--outline)"></i>repositorio</span>
+			<span><i style="background:#ffe08a"></i>contenido generado</span>
+			<span><i class="c-violet"></i>maquetar</span>
+			<span><i class="c-tertiary"></i>entregar</span>
+			<span><i class="c-success"></i>publicar</span>
+		</div>
 	</div>
 </section>
 
@@ -765,17 +921,18 @@ footer { margin-top: 120px; padding-top: 32px; border-top: 1px solid var(--outli
 		<h2 class="headline">Carpetas y configuración</h2>
 		<p class="body-l">Cada módulo es un proyecto: una carpeta <code>mailings-&lt;nombre&gt;/</code>.</p>
 	</div>
-	<div class="tree block"><span class="d">mailings-alerts/</span>
+	<pre class="tree block"><span class="d">mailings-alerts/</span>
   proyecto.json            <span class="x">configuración del proyecto</span>
   <span class="d">1_maqueta/en|es/</span>         <span class="x">la maqueta + observaciones</span>
   <span class="d">2_entrega/en|es/</span>         <span class="x">la entrega (URLs de PRD)</span>
   <span class="d">2_entrega/.base/</span>         <span class="x">lo último copiado a cada ambiente · automático</span>
   <span class="d">2_entrega/.conflictos/</span>   <span class="x">conflictos pendientes · ignorado por git</span>
   <span class="d">img/</span>                     <span class="x">imágenes .png / .jpg</span>
-  <span class="d">audit/</span>  <span class="d">trash/</span>
+  <span class="d">audit/</span>
+  <span class="d">trash/</span>
 <span class="d">ref/</span>                       <span class="x">maquetas de referencia</span>
 <span class="d">scripts/</span>                   <span class="x">rutas · bucket · pr · imagenes · optimizar · auditoria</span>
-ambientes.json             <span class="x">URLs de S3 y ramas por ambiente</span></div>
+ambientes.json             <span class="x">URLs de S3 y ramas por ambiente</span></pre>
 
 	<div class="grid g2 block">
 		<div class="cfg">
@@ -871,6 +1028,27 @@ npm run mail:pr -- --proyecto alerts --titulo "[Improvement] - mailing alerts" -
 		mode = order[(order.indexOf(mode) + 1) % order.length];
 		try { localStorage.setItem('mailings-theme-v2', mode); } catch (e) {}
 		apply();
+	});
+
+	// Pestañas (flechas izquierda/derecha para moverse)
+	document.querySelectorAll('[role="tablist"]').forEach((list) => {
+		const tabs = [...list.querySelectorAll('[role="tab"]')];
+		const select = (t) => {
+			tabs.forEach((x) => {
+				const on = x === t;
+				x.setAttribute('aria-selected', String(on));
+				x.tabIndex = on ? 0 : -1;
+				document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+			});
+		};
+		tabs.forEach((t, i) => {
+			t.addEventListener('click', () => select(t));
+			t.addEventListener('keydown', (e) => {
+				if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+				const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+				select(n); n.focus();
+			});
+		});
 	});
 
 	// Cajón modal (medium y compact)
