@@ -1,13 +1,15 @@
 Mailing: security-access-request-approved
 Idioma: ES
-Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=1307-13539
-Fecha: 2026-12-01
+Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=1507-17468
+Fecha: 2026-12-04
 
 1. Erratas y textos a revisar
 -----------------------------
 - Actualización Figma 2026-12-01: título (1307:13641) y párrafo 1307:13643 pasaron de "Tu solicitud" a "Su solicitud". Ahora el párrafo mezcla usted y tú ("Su solicitud… Usa el enlace… crear tu contraseña") y el párrafo 1307:13644 sigue en tú ("Crea tu contraseña"). Unificar.
 - Nodo 1307:13641 (título): la caja de texto mide 330px de ancho; en los demás mailings los títulos ocupan 470px. Se maquetó con 330px para respetar el corte. Revisar si es intencional.
 - Nodo 1307:13644: "10:30 a. m. PET"; en los demás mailings ES se escribe "10:30 AM PET". Unificar.
+- Actualización Figma 2026-12-04: nueva fila 1507:17575 debajo del botón: "Si el enlace ha expirado, puedes crear tu contraseña desde la opción ¿Olvidaste tu contraseña?". Va en tú, mientras que el saludo y el primer párrafo van en usted ("Su solicitud…"). Unificar.
+- El link de Figma anterior (1307-13539) ya no existe. Ahora este mailing está en "Login-normal" (1507:17468) y en "Usuario aprobado pero no ingresó…" (1505:9987), los dos con la fila nueva. La copia que había en "Administrador crea un usuario" (1507:15235/15350) ahora es otro mailing: security-user-added-by-admin.
 
 2. Fuentes distintas de Arial
 -----------------------------
@@ -29,6 +31,6 @@ Fecha: 2026-12-01
 - security@intelica.com → mailto:security@intelica.com.
 - www.intelica.com → https://www.intelica.com (target="_blank").
 
-6. Datos de ejemplo
--------------------
+6. Datos de ejemplo que difieren entre idiomas
+----------------------------------------------
 - Fecha de ejemplo: EN "October 17, 2026 at 10:30 AM PET" / ES "17 de octubre de 2026 a las 10:30 a. m. PET".

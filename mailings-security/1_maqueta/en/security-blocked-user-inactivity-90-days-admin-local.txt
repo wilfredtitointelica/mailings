@@ -1,0 +1,26 @@
+Mailing: security-blocked-user-inactivity-90-days-admin
+Idioma: EN
+Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=1505-7375
+Fecha: 2026-12-04
+
+1. Erratas y textos a revisar
+-----------------------------
+- Nodo 1505:7550 (título) dice "temporarily blocked" y el párrafo 1505:7552 "temporarily locked". Unificar el término.
+- Nodo 1505:7552: "[Example bank]" con "b" minúscula; en los demás mailings "[Example Bank]". Unificar.
+- Nodo 1505:7552: "temporarily locked after 90 days of inactivity": en el mailing al usuario (security-account-blocked-inactivity) el bloqueo por inactividad no es temporal ("contact your organization's administrator"). Revisar.
+
+2. Fuentes distintas de Arial
+-----------------------------
+- Nodo 1505:7558 (texto legal del pie): en Figma está en Lato (Bold/Regular 10/12). Maquetado en Arial con el pie de ref/.
+- Nodo I1505:7556;19057:45284 (botón "Reactivate user"): variante "primary/pressed" en Lato Regular 14/20. Maquetado en Arial.
+
+3. Diferencias con Figma
+------------------------
+- Pie de página: el texto legal (Confidentiality Notice) es el de ref/ (texto #4f5470, link security@intelica.com #2952c4); en Figma va en #0a1733 con el link #21409a. La fila final (logo Intelica 72×43 y www.intelica.com en Arial Bold 14/20 #0a1733) va como en Figma, nodo 1505:7559.
+
+5. Links pendientes para el dev y enlaces creados
+-------------------------------------------------
+- Botón "Reactivate user" → href="#" (pendiente para el dev).
+- Logo de incontrol → https://incontrol.intelica.com/login (target="_blank"), como en ref/.
+- security@intelica.com → mailto:security@intelica.com.
+- www.intelica.com → https://www.intelica.com (target="_blank").

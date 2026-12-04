@@ -1,16 +1,18 @@
 Mailing: security-account-locked
 Idioma: EN
 Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=956-16647
-Fecha: 2026-11-27
+Fecha: 2026-12-04
 
 1. Erratas y textos a revisar
 -----------------------------
 - Nodo I956:16754;16545:51473 (hyperlink): el texto es "Contact support " con un espacio al final; en Figma el subrayado se extiende sobre ese espacio. Revisar.
 - Nodo 956:16802: la variable {UnlockDate} viene escrita en el diseño (se copia tal cual, en negrita); en los demás mailings la fecha va como dato de ejemplo. Unificar el criterio.
+- Actualización Figma 2026-12-04: nodo 956:16802 cambió a "You can sign in again after {UnlockDate}, or reset your password." (antes terminaba en "to sign in now"). Se agregó el botón 1505:6784 "Reset password".
 
 2. Fuentes distintas de Arial
 -----------------------------
 - Nodo 1330:15545 (texto legal del pie): en Figma está en Lato (Bold/Regular 10/12). Maquetado en Arial con el pie de ref/.
+- Nodo I1505:6784;19057:45284 (botón "Reset password"): en Figma usa la variante "primary/pressed" en Lato Regular 14/20. Maquetado en Arial como los demás botones.
 
 3. Diferencias con Figma
 ------------------------
@@ -26,3 +28,4 @@ Fecha: 2026-11-27
 - Logo de incontrol → https://incontrol.intelica.com/login (target="_blank"), como en ref/.
 - security@intelica.com → mailto:security@intelica.com.
 - www.intelica.com → https://www.intelica.com (target="_blank").
+- Botón "Reset password" → href="#" (pendiente para el dev).

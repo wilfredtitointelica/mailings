@@ -1,0 +1,29 @@
+Mailing: security-user-request-approval-admin
+Idioma: ES
+Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=1498-11646
+Fecha: 2026-12-04
+
+1. Erratas y textos a revisar
+-----------------------------
+- Párrafo después de la caja de datos: "Necesitamos su aprobación… Por favor, revisa la solicitud" mezcla usted ("su") y tú ("revisa"). Unificar.
+- Título "Aprobación de Solicitud del Usuario" y "Módulo de Tarifas", "Correo Electrónico" en mayúsculas de inicio (Title Case); en español va en minúscula. Revisar.
+- "Módulo de Tarifas de Visa y Mastercard de Intelica" e "Intelica Online": el resto de mailings habla de "incontrol". Revisar terminología.
+- "Si necesita ayuda, contacte a Soporte de Intelica." está dirigido al usuario, pero el correo va al administrador. Revisar.
+
+2. Fuentes distintas de Arial
+-----------------------------
+- Nodo del pie (frame 1498:11646) (texto legal del pie): en Figma está en Lato (Bold/Regular 10/12). Maquetado en Arial con el pie de ref/.
+
+3. Diferencias con Figma
+------------------------
+- Pie de página: el texto legal (Confidentiality Notice) es el de ref/ (texto #4f5470, link security@intelica.com #2952c4); en Figma va en #0a1733 con el link #21409a. La fila final (logo Intelica 72×43 y www.intelica.com en Arial Bold 14/20 #0a1733) va como en Figma, nodo del frame 1498:11646.
+- Las variables [Nombre del Usuario], [Correo del Usuario] y [ActivateUserUrl] se copian tal cual del diseño.
+
+5. Links pendientes para el dev y enlaces creados
+-------------------------------------------------
+- Botón "Iniciar sesión" → href="#" (pendiente para el dev).
+- [ActivateUserUrl]: texto plano; el dev define si va como link.
+- Link de soporte → mailto:support@intelica.com (como en ref/ y en la maqueta anterior).
+- Logo de incontrol → https://incontrol.intelica.com/login (target="_blank"), como en ref/.
+- security@intelica.com → mailto:security@intelica.com.
+- www.intelica.com → https://www.intelica.com (target="_blank").

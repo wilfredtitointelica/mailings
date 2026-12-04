@@ -1,12 +1,15 @@
 Mailing: security-access-request-approved
 Idioma: EN
-Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=952-9246
-Fecha: 2026-11-27
+Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=1507-17352
+Fecha: 2026-12-04
 
 1. Erratas y textos a revisar
 -----------------------------
-- Nodo 965:20366 (título): lleva un salto de línea forzado y un espacio antes del salto ("request \nhas been approved"). Se maquetó con <br />. Revisar el espacio.
-- Nodo I952:9354;16545:51473 (hyperlink): el texto es "Contact support " con un espacio al final; en Figma el subrayado se extiende sobre ese espacio. Revisar.
+- Nodo 1507:17454 (título): lleva un salto de línea forzado y un espacio antes del salto ("request \nhas been approved"). Se maquetó con <br />. Revisar el espacio.
+- Nodo I1507:17462;16545:51473 (hyperlink): el texto es "Contact support " con un espacio al final; en Figma el subrayado se extiende sobre ese espacio. Revisar.
+- Actualización Figma 2026-12-04: nueva fila 1507:17459 debajo del botón: "If the link has expired, you can create your password from the option Forgot  password?". Tiene doble espacio en "Forgot  password?" (en HTML se ve como uno) y un salto de línea forzado después de "from the" (maquetado con <br />).
+- Nodo 1507:17459: "option Forgot password?" no marca la opción como enlace ni la resalta; revisar si debe ir con comillas, en negrita o como link a la pantalla de recuperación.
+- El link de Figma anterior (952-9246) ya no existe. Ahora este mailing está en el flujo "Login-normal" (1507:17352) y en "Usuario aprobado pero no ingresó…" (1505:9872), los dos con la fila nueva. La copia que había en "Administrador crea un usuario" (1507:15235/15350) ahora es otro mailing: security-user-added-by-admin.
 
 2. Fuentes distintas de Arial
 -----------------------------

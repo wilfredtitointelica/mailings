@@ -1,15 +1,18 @@
 Mailing: security-account-locked
 Idioma: ES
 Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=978-12107
-Fecha: 2026-12-01
+Fecha: 2026-12-04
 
 1. Erratas y textos a revisar
 -----------------------------
 - Actualización Figma 2026-12-01: el título pasó a "Su cuenta de incontrol está temporalmente bloqueada". Sigue la mezcla de tú y usted: título y párrafos en usted, ayuda en tú (nodo 978:12215 "¿Necesitas ayuda? Contacta a Soporte de Intelica."). Unificar.
+- Actualización Figma 2026-12-04: nodo 978:12212 cambió a "Puede iniciar sesión nuevamente después del {Unlock Date} o restablecer su contraseña." (antes terminaba en "para ingresar ahora"). Se agregó el botón 1505:6775 "Restablecer contraseña".
+- Nodo 978:12212: en Figma la variable está escrita "{Unlock Date}" (con espacio) y en EN "{UnlockDate}". Se usa {UnlockDate} en los dos idiomas porque así lo implementó el dev en account-locked.html (EN y ES).
 
 2. Fuentes distintas de Arial
 -----------------------------
 - Nodo 1330:15685 (texto legal del pie): en Figma está en Lato (Bold/Regular 10/12). Maquetado en Arial con el pie de ref/.
+- Nodo I1505:6775;19057:45284 (botón "Restablecer contraseña"): en Figma usa la variante "primary/pressed" en Lato Regular 14/20. Maquetado en Arial como los demás botones.
 
 3. Diferencias con Figma
 ------------------------
@@ -25,3 +28,4 @@ Fecha: 2026-12-01
 - Logo de incontrol → https://incontrol.intelica.com/login (target="_blank"), como en ref/.
 - security@intelica.com → mailto:security@intelica.com.
 - www.intelica.com → https://www.intelica.com (target="_blank").
+- Botón "Restablecer contraseña" → href="#" (pendiente para el dev).

@@ -1,0 +1,36 @@
+Mailing: security-user-request-approval-admin
+Idioma: EN
+Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=1498-11532
+Fecha: 2026-12-04
+
+1. Erratas y textos a revisar
+-----------------------------
+- Nodo 1498:11636: "Intelica Visa an Mastercard Fee Module" → falta la "d" en "and". Revisar.
+- Nodo 1498:11866: "[User Mai]" → parece "[User Mail]" o "[User Email]". Revisar.
+- Nodo 1498:11634 (título): "User Request Approval" en Title Case; los demás mailings usan frases en minúscula ("Your incontrol access request has been approved"). Revisar.
+- Nodos 1498:11636 y 1498:11637: dicen "Intelica Visa an Mastercard Fee Module" e "Intelica Online"; el resto de los mailings habla de "incontrol". Revisar terminología.
+- Nodo 1500:11916: "the previous link" se refiere al botón "Sign in"; el texto pide copiar una URL ([ActivateUserUrl]) que no es la del botón. Confirmar que el botón y la URL lleven al mismo destino.
+- Nodo 1498:11639: "If you need help, contact Intelica Support." está dirigido al usuario, pero este correo va al administrador. Revisar.
+- Nodo I1498:11640;16545:51473 (hyperlink): el texto es "Contact support " con un espacio al final; en Figma el subrayado se extiende sobre ese espacio. Revisar.
+
+2. Fuentes distintas de Arial
+-----------------------------
+- Nodo 1498:11642 (texto legal del pie): en Figma está en Lato (Bold/Regular 10/12). Maquetado en Arial con el pie de ref/.
+
+3. Diferencias con Figma
+------------------------
+- Pie de página: el texto legal (Confidentiality Notice) es el de ref/ (texto #4f5470, link security@intelica.com #2952c4); en Figma va en #0a1733 con el link #21409a. La fila final (logo Intelica 72×43 y www.intelica.com en Arial Bold 14/20 #0a1733) va como en Figma, nodo 1498:11643.
+- Las variables [User Name], [User Mai] y [ActivateUserUrl] se copian tal cual del diseño; el dev las reemplaza.
+
+4. Sugerencias de maquetador no aplicadas
+-----------------------------------------
+- Quitar el espacio final de "Contact support " (no aprobado: el texto queda como en Figma; en el navegador el espacio final del link no se ve).
+
+5. Links pendientes para el dev y enlaces creados
+-------------------------------------------------
+- Botón "Sign in" → href="#" (pendiente para el dev).
+- [ActivateUserUrl]: texto plano; el dev define si va como link.
+- Link de soporte → mailto:support@intelica.com (como en ref/ y en la maqueta anterior).
+- Logo de incontrol → https://incontrol.intelica.com/login (target="_blank"), como en ref/.
+- security@intelica.com → mailto:security@intelica.com.
+- www.intelica.com → https://www.intelica.com (target="_blank").

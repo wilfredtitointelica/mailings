@@ -1,0 +1,29 @@
+Mailing: security-user-added-by-admin
+Idioma: EN
+Figma: https://www.figma.com/design/kqQqyK8uUEKv69JfVi0YBr/Login?node-id=1507-15235
+Fecha: 2026-12-04
+
+1. Erratas y textos a revisar
+-----------------------------
+- Nodo 1507:15339: "plataform" → "platform" y "acces" → "access". Revisar.
+- Nodo 1507:15343: "contact us immediately at." termina en "at." sin dato (falta el correo o sobra "at"). Salto de línea forzado después de "invitation," (maquetado con <br />).
+- Nodo I1507:15341;19053:45035 (botón): "Create pasword" → "Create password". Además en ES va "Crear Contraseña" con C mayúscula.
+- El mailing no tiene título (empieza en el saludo), a diferencia de los demás. Revisar.
+- Nodo I1507:15344;16545:51473 (hyperlink): "Contact support " con espacio al final.
+- Las variables {{data.firstname}} y {{data.organizationName}} vienen escritas en el diseño y se copian tal cual (formato distinto al resto de mailings, que usan [First Name] / [Example Bank]). Confirmar con el dev el formato.
+
+2. Fuentes distintas de Arial
+-----------------------------
+- Nodo 1507:15346 (texto legal del pie): en Figma está en Lato. Maquetado en Arial con el pie de ref/.
+
+3. Diferencias con Figma
+------------------------
+- Pie de página: el texto legal (Confidentiality Notice) es el de ref/ (texto #4f5470, link security@intelica.com #2952c4); en Figma va en #0a1733 con el link #21409a. La fila final (logo Intelica 72×43 y www.intelica.com en Arial Bold 14/20 #0a1733) va como en Figma.
+
+5. Links pendientes para el dev y enlaces creados
+-------------------------------------------------
+- Botón "Create pasword" → href="#" (pendiente para el dev).
+- Link de soporte → mailto:support@intelica.com (como en ref/ y en los demás mailings).
+- Logo de incontrol → https://incontrol.intelica.com/login (target="_blank"), como en ref/.
+- security@intelica.com → mailto:security@intelica.com.
+- www.intelica.com → https://www.intelica.com (target="_blank").
