@@ -58,8 +58,10 @@ apruebe o los edite.
 
 - **Título**: `[Improvement] - <texto>`. Usar `[Fix]` si corrige algo publicado y `[Feature]` si es
   un módulo nuevo. El texto lleva **solo letras sin tilde ni ñ, números, espacios, `-`, `.` y `_`**;
-  sin `:`, `/`, `(`, `,`. Ejemplo: `[Improvement] - mailings security access request approved`.
+  sin `:`, `/`, `(`, `,`. Ejemplo: `[Improvement] - IA mailings security access request approved`.
   Comprobarlo con `--dry-run --titulo "…"`: el script dice si es válido.
+  **Firma IA:** el texto del título siempre empieza con `IA` → `[Improvement] - IA mailings security …`.
+  `scripts/pr.mjs` lo agrega solo si falta.
 - **Comentario** (Markdown, en español). Escribirlo en un archivo del scratchpad con:
   - **Resumen**: qué mailings y por qué (maqueta nueva desde Figma, actualización de Figma
     respetando los cambios del dev, imágenes).
@@ -67,7 +69,7 @@ apruebe o los edite.
     (nuevo / actualizado).
   - **Imágenes**: nuevas o reemplazadas en `Public/img/<carpetaImagenes>`.
   - **Nota**: las URLs de imágenes de cada PR apuntan al S3 de su ambiente.
-  - Al final, la línea de atribución: `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+  - Sin línea de atribución al final (la firma va en el título).
 
   No mencionar ambientes concretos dentro del texto: el mismo comentario va en los tres PR.
 

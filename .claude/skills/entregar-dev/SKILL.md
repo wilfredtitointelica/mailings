@@ -128,7 +128,8 @@ npm run mail:bucket -- --proyecto <proyecto> --nombre <nombre> --rama <rama-del-
   archivos a tocar no tengan cambios sin commit.
 - Por cada rama: hace el merge de upstream si hace falta, escribe el HTML con la URL de su ambiente
   y copia las imágenes que corresponden. Luego hace commit solo de esos archivos:
-  `[Improvement] - update mailing <prefijo> <nombre>`.
+  `[Improvement] - IA update mailing <prefijo> <nombre>` (la firma `IA` va al inicio del texto; la
+  pone el script). Cualquier otro commit a mano en el bucket sigue el mismo formato: `[Improvement] - IA <texto>`.
 - **No hace push.**
 - Al terminar actualiza `2_entrega/.base/<env>/`.
 - Valida:

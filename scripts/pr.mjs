@@ -50,16 +50,16 @@ if (ramaDev && envs.length !== 1) fail(`Con --rama ${ramaDev} indica un solo amb
 
 // ---------- título y comentario ----------
 const PATRON = /^\[([Ff]eature|[Ii]mprovement|[Ff]ix)\][ \t]*-[ \t]*[-A-Za-z0-9._ ]+$/;
-const normalizarTitulo = (t) => t.replace(/\r/g, '').trim().replace(/\s+/g, ' ').replace(/[—–−‒―]/g, '-');
+// Firma: el texto del título siempre empieza con "IA" → "[Improvement] - IA <texto>".
+const conFirma = (t) => t.replace(/^(\[[A-Za-z]+\])[ \t]*-[ \t]*(?:IA\b[ \t]*)?/, '$1 - IA ');
+const normalizarTitulo = (t) => conFirma(t.replace(/\r/g, '').trim().replace(/\s+/g, ' ').replace(/[—–−‒―]/g, '-'));
 let titulo = null;
-let cuerpo = null;
 if (!dryRun) {
 	if (!values.titulo) fail('Falta --titulo "[Improvement] - ...".');
 	titulo = normalizarTitulo(values.titulo);
 	if (!PATRON.test(titulo)) fail(`Título inválido para validate-pr-title: "${titulo}"\nDebe ser [Feature|Improvement|Fix] - <texto> con solo letras sin tilde, números, espacios, "-", "." y "_".`);
 	if (!values['cuerpo-archivo'] || !existsSync(values['cuerpo-archivo'])) fail('Falta --cuerpo-archivo <archivo .md> con el comentario del PR.');
-	cuerpo = readFileSync(values['cuerpo-archivo'], 'utf8');
-	if (!cuerpo.trim()) fail('El comentario del PR está vacío.');
+	if (!readFileSync(values['cuerpo-archivo'], 'utf8').trim()) fail('El comentario del PR está vacío.');
 } else if (values.titulo) {
 	const t = normalizarTitulo(values.titulo);
 	console.log(`Título: "${t}" → ${PATRON.test(t) ? 'válido' : 'INVÁLIDO para validate-pr-title'}`);

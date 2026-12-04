@@ -412,7 +412,7 @@ for (const p of plan) {
 		const hayCambios = spawnSync('git', ['-C', wt, 'diff', '--cached', '--quiet', '--', ...paths]).status !== 0;
 		let commit = null;
 		if (hayCambios) {
-			git(['commit', '--quiet', '-m', `[Improvement] - update mailing ${proyecto.prefijoRama} ${nombreBucket}`, '--', ...paths], { cwd: wt });
+			git(['commit', '--quiet', '-m', `[Improvement] - IA update mailing ${proyecto.prefijoRama} ${nombreBucket}`, '--', ...paths], { cwd: wt });
 			commit = git(['rev-parse', '--short', 'HEAD'], { cwd: wt });
 		}
 		resumen.push({ ...p, commit });
