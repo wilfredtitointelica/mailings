@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+	<head>
+		<meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="format-detection" content="date=no" />
+		<meta name="format-detection" content="address=no" />
+		<meta name="format-detection" content="telephone=no" />
+		<meta name="x-apple-disable-message-reformatting" />
+		<title>Alert Shared Files</title>
+		<style>
+			font {
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<table width="100%" cellpadding="0" cellspacing="0" style="min-width: 100%; width: 100%; font-family: Arial, sans-serif">
+			<tbody style="background: #fff">
+				<tr>
+					<td align="center" valign="top">
+						<table width="700" border="0" style="width: 700px; font-family: Arial, sans-serif">
+							<!-- línea 1 -->
+							<tr>
+								<td>
+									<table width="100%" cellspacing="0" cellpadding="0" style="border-bottom: 2px solid #d9d9d9; padding: 5px 0 5px">
+										<!-- logo intelica -->
+										<tr style="font-family: Arial, sans-serif">
+											<th style="text-align: left">
+												<h1 style="margin: 0px; font-size: 30px; text-align: left; padding: 10px 0px">
+													<b>
+														<span style="color: #24377b">Alert</span>
+														<span style="color: #ff7f00">{{ data.title }}</span>
+													</b>
+												</h1>
+											</th>
+											<th style="font-size: 0px; line-height: 0px; text-align: right; display: flex; justify-content: flex-end; padding: 10px 0px">
+												<img src="https://incontrol.intelica.com/webapiassets/img/intelica_logo_alter.png" width="153" editable="true" border="0" alt="" />
+											</th>
+										</tr>
+									</table>
+								</td>
+							</tr>
+							<!-- línea 2 -->
+							<tr style="font-family: Arial, sans-serif">
+								<td style="text-align: left; color: #1a3268; font-size: 14px; font-family: Arial, sans-serif; padding-top: 15px; padding-bottom: 20px">
+									<p style="margin: 0px">
+										{{ data.bankName }},
+										<br />
+										<br />
+										{{ data.subtitle }}:
+									</p>
+								</td>
+							</tr>
+							<!-- línea 3 -->
+							<tr>
+								<td>
+									<table width="100%" style="border-collapse: collapse; border: 1px solid #a6a5a1; font-size: 14px; font-family: Arial, sans-serif">
+										<thead>
+											<tr>
+												<th class="1" style="padding: 10px 0px; text-align: center; color: #17375e; border-bottom: 1px solid #a6a5a1; font-size: 14px; font-family: Arial, sans-serif; width: 80%">
+													<b>File name</b>
+												</th>
+												<th class="2" style="padding: 10px 0px; text-align: center; color: #17375e; border-bottom: 1px solid #a6a5a1; font-size: 14px; font-family: Arial, sans-serif; width: 20%">
+													<b>Size</b>
+												</th>
+											</tr>
+										</thead>
+										<tbody>
+											<tr>
+												<td colspan="2" class="3" style="padding: 10px; text-align: left; color: #17375e; font-size: 14px; font-family: Arial, sans-serif">
+													{{ for file in data.detail }}
+													<table width="100%" style="border-collapse: collapse; font-size: 14px; font-family: Arial, sans-serif">
+														<tbody>
+															<tr style="text-align: center">
+																<td class="1" style="color: #ff7f00; padding: 10px; text-align: left; font-size: 14px; font-family: Arial, sans-serif; font-weight: bold">{{ file.fileName }}</td>
+
+																<td class="2" style="padding: 10px; text-align: center; color: #17375e; font-size: 14px; font-family: Arial, sans-serif">{{ file.fileSize }}</td>
+															</tr>
+															<tr style="text-align: center">
+																<td class="3" style="font-weight: bold; padding: 10px; text-align: left; color: #ff7f00; font-size: 14px; font-family: Arial, sans-serif">{{ data.password }}</td>
+
+																<td></td>
+															</tr>
+														</tbody>
+													</table>
+													{{ end }}
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+									<table width="100%" cellpadding="0" cellspacing="0">
+										<tr style="font-family: Arial, sans-serif">
+											{{ if data.shareUrl != null && data.shareUrl != "" }}
+											<td style="padding-top: 18px; padding-bottom: 18px; text-align: left; font: normal normal normal 14px/14px Arial; color: #1a3268; letter-spacing: 0.35px">
+												Please use the following link to enter Intelica Online:
+												<br />
+												<br />
+												<a style="font: normal normal normal 14px/14px Arial; color: #1079ff; letter-spacing: 0.35px" href="{{ data.shareUrl }}">Intelica Online</a>
+												<br />
+												<br />
+												If you have difficulties with the Previous link, copy and paste the following address in your browser:
+												<br />
+												<br />
+												<p style="margin: 0px; word-break: break-all; white-space: pre-line">
+													<a style="font: normal normal normal 14px/14px Arial; color: #1079ff; letter-spacing: 0.35px" href="{{ data.shareUrl }}">{{ data.shareUrl }}</a>
+												</p>
+												<br />
+											</td>
+											{{ end }}
+										</tr>
+										<tr style="font-family: Arial, sans-serif">
+											<td style="text-align: left; color: #1a3268; font-size: 14px; font-family: Arial, sans-serif; padding-top: 15px; padding-bottom: 10px">
+												<p style="margin: 0px">{{ data.document }}</p>
+											</td>
+										</tr>
+										<tr>
+											<td style="padding-top: 18px; padding-bottom: 18px; text-align: left; text-align: left; color: #1a3268; font-size: 14px; font-family: Arial, sans-serif">
+												Greetings,
+												<br />
+												<br />
+												<span style="text-align: left; color: #1a3268; font-size: 14px; font-family: Arial, sans-serif"><b>Intelica online support team</b></span>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+							<!-- línea 4 -->
+						</table>
+					</td>
+				</tr>
+				<!--  -->
+				<tr style="font-family: Arial, sans-serif">
+					<td align="center" valign="top">
+						<table width="700" border="0" cellspacing="0" style="background-color: #f0f0f0">
+							<!-- línea 1 -->
+							<tr style="font-family: Arial, sans-serif" border="0">
+								<td style="font-size: 11px; color: #a6a5a1; padding: 18px 15px 20px 15px; background-color: #f0f0f0; font-family: Arial, sans-serif">
+									<p style="border-bottom: 1px solid silver; padding-bottom: 15px; margin: 0">
+										<a href="https://www.intelica.com/en/contact" target="_blank" style="color: #17375e; text-decoration: none; font-weight: bold">Contact us</a>
+										&nbsp;&nbsp;|&nbsp;&nbsp;
+										<a href="https://www.intelica.com/site/en" target="_blank" style="color: #17375e; text-decoration: none; font-weight: bold">Intelica.com</a>
+										&nbsp;&nbsp;|&nbsp;&nbsp;
+										<a href="@UNSUSBCRIBE_LINK" style="color: #17375e; text-decoration: none; font-weight: bold">Cancel Subscription</a>
+									</p>
+									<br />
+									<p style="margin-top: 0px">
+										<br />
+										<b style="color: #737373">Confidentiality Note</b>
+										<br />
+										<br />
+										This message and any accompanying attachments contain information from Intelica which is confidential or privileged. The information is intended to be for the use of the individual or entity
+										named above. If you are not the intended recipient, be aware that any disclosure, copying, distribution or use of the contents of this information is prohibited. If you have received this
+										e-mail in error, please notify our offices immediately by e-mail at
+										<a href="mailto:security@intelica.com" style="color: #17375e; text-decoration: underline">security@intelica.com</a>
+										.
+										<span style="color: #17375e">.</span>
+									</p>
+									<div>
+										<span>
+											<img style="position: relative" src="https://incontrol.intelica.com/Mailing/save-paper.png" alt="" />
+										</span>
+										&nbsp;
+										<span>Save paper. Print this email only if necessary.</span>
+									</div>
+								</td>
+							</tr>
+							<tr style="font-family: Arial, sans-serif" border="0">
+								<td style="background-color: #17375e; color: #fff; padding: 10px; font-size: 14px; text-align: center">
+									<b><a href="https://www.intelica.com" style="color: #fff; text-decoration: none">www.intelica.com</a></b>
+								</td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</body>
+</html>
