@@ -121,6 +121,13 @@ Hacerlas juntas antes de empezar:
 
 Las referencias **no se preguntan**: el skill las revisa todas por su cuenta (paso 1).
 
+## 0. Preparar el entorno
+
+Los scripts del skill (`img:optimizar`, `comparar-render.cjs`, sharp para muestrear colores o
+recortar screenshots) necesitan las dependencias del repo. Antes del paso 1, si no existe
+`node_modules/` en la raíz del repo (o no se encuentra `node_modules/sharp`), correr
+`npm install` en la raíz y confirmar que terminó sin errores. Si ya existe, no reinstalar.
+
 ## 1. Revisar las referencias
 
 Leer **todos** los `.html` de `ref/` (nunca modificarlos) y sacar el patrón de maquetación
@@ -168,6 +175,9 @@ Los dos links pueden ser del mismo archivo o de archivos distintos.
 
 El código que devuelve `get_design_context` (React/Tailwind) es **solo referencia**: el mailing
 se escribe con tablas e inline styles, nunca con flex, grid, clases ni `<div>` de layout.
+
+**Capas ocultas**: las que la metadata marca con `hidden="true"` no se consideran: no se
+maquetan, no se exportan, no se revisan sus textos ni se mencionan en el `.txt` ni en el resumen.
 
 Revisar las **fuentes** de todos los textos de ambos idiomas (ver *Regla principal*). Mapear cada
 sección del diseño a un bloque de las referencias (ej. "botón" → `fila cta`); las secciones sin
@@ -332,7 +342,11 @@ el diseño en español (textos, imágenes con sufijo `-es`, medidas de secciones
 
    Encabezado del archivo: nombre del mailing, idioma, link de Figma de ese idioma y fecha.
    Si se corrige Figma y se vuelve a maquetar, regenerar el `.txt`.
-5. Resumen al usuario:
+5. **Abrir en el navegador** cada maqueta generada (`1_maqueta/en/<nombre>-local.html` y
+   `1_maqueta/es/<nombre>-local.html`) para que el usuario la vea, con el navegador
+   predeterminado: en Windows `Start-Process "<ruta absoluta>"` (PowerShell) o
+   `start "" "<ruta>"` (cmd); en macOS `open`; en Linux `xdg-open`.
+6. Resumen al usuario:
    - Proyecto usado (`mailings-<nombre>/`, y si se creó) y carpeta destino de imágenes con la URL
      final de ejemplo (`…/img/<carpetaImagenes><archivo>.png`).
    - Archivos generados: `<proyecto>/1_maqueta/en/<nombre>-local.html` y `/es/<nombre>-local.html`,
