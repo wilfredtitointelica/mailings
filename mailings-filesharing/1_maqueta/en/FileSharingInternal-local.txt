@@ -8,7 +8,6 @@ Fecha: 2026-12-14
 - "If you have difficulties with the Previous link": "Previous" con mayúscula a mitad de frase.
 - "Intelica online support team": mayúsculas inconsistentes con "Intelica Online" del texto anterior.
 - "{{ data.password }}" está dentro del bucle de archivos pero no usa "file.": se repite la misma contraseña en cada archivo (igual que en la plantilla anterior).
-- Variable "@UNSUSBCRIBE_LINK" (con "USBC"): se conservó tal cual; confirmar con el dev que es el nombre correcto.
 
 2. Fuentes distintas de Arial
 - Ninguna. Todo Arial.
@@ -20,9 +19,9 @@ Fecha: 2026-12-14
 - Tabla de archivos: caja con fondo #eef2fc (como "fila datos" de security); columnas File name / Size, cada archivo separado por línea #d9d9e3. Nombre de archivo en #1b3e88 bold (antes naranja #ff7f00).
 - Link "Intelica Online" pasa a botón (estilo cta de security) con href="{{ data.shareUrl }}". El bloque sigue condicionado por {{ if data.shareUrl != null && data.shareUrl != "" }} … {{ end }}.
 - Paleta de security (#0a1733, #1b3e88, #2952c4, #d9d9e3, #4f5470) en lugar de #1a3268 / #17375e / #ff7f00.
-- Pie: aviso de confidencialidad de las referencias de security (en el idioma de cada versión) + logo de Intelica + www.intelica.com. Al final, "Cancel Subscription" (href="@UNSUSBCRIBE_LINK") como fila centrada y subrayada (12px, #0a1733), igual que el enlace de baja de los mailings de alerts. Se quitaron "Contact us" e "Intelica.com" (no están en las referencias; www.intelica.com ya va en el pie), el texto "Confidentiality Note" anterior y "Save paper. Print this email only if necessary."
+- Pie: aviso de confidencialidad de las referencias de security (en el idioma de cada versión) + logo de Intelica + www.intelica.com. Se retiró "Cancel Subscription" (y la variable @UNSUSBCRIBE_LINK) a pedido. Se quitaron "Contact us" e "Intelica.com" (no están en las referencias; www.intelica.com ya va en el pie), el texto "Confidentiality Note" anterior y "Save paper. Print this email only if necessary."
 - <title> se mantiene: "Alert Shared Files".
 
 5. Links y variables
-- Variables conservadas: {{ data.title }}, {{ data.bankName }}, {{ data.subtitle }}, {{ for file in data.detail }}, {{ file.fileName }}, {{ file.fileSize }}, {{ data.password }}, {{ end }}, {{ if data.shareUrl … }}, {{ data.shareUrl }} (botón y URL visible), {{ data.document }}, @UNSUSBCRIBE_LINK (Cancel Subscription).
+- Variables conservadas: {{ data.title }}, {{ data.bankName }}, {{ data.subtitle }}, {{ for file in data.detail }}, {{ file.fileName }}, {{ file.fileSize }}, {{ data.password }}, {{ end }}, {{ if data.shareUrl … }}, {{ data.shareUrl }} (botón y URL visible), {{ data.document }}.
 - Links: mailto:security@intelica.com, https://www.intelica.com, logo encabezado → https://incontrol.intelica.com/login.
